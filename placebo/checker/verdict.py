@@ -74,6 +74,9 @@ class Checker:
         rows = [(h, int(t)) for h, t in (line.split() for line in log.splitlines())]
         return [h for h, t in rows if t - start <= WINDOW_DAYS * 86400], start
 
+    def package(self, tool):
+        return TOOLS[tool].package
+
     def files(self, tool, commit):
         """Product files a commit changed, compared with its first parent."""
         out = self.ws.git(tool, "diff", "--name-only", f"{commit}^1", commit, "--", TOOLS[tool].package)

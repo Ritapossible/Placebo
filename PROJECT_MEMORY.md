@@ -5,8 +5,9 @@ This repository is public: no secrets, personal details or private messages here
 
 ## Now
 
-- **Phase:** the checker is built and tested (`placebo/checker/`). No watcher, scorer, miner, validator or subnet yet.
-- **Next step:** the watcher and store. Seal real claims on fresh merges as soon as possible, because proof takes weeks.
+- **Phase:** the checker (`placebo/checker/`), merge watcher and claim store (`placebo/tasks/`) are built and tested. No scorer,
+  miner, network validator or subnet yet. No real claims have been sealed.
+- **Next step:** seal real claims on fresh merges as soon as possible, because proof takes weeks. Then the scorer and simulation.
 - **Blocked on others:** testnet TAO; organisers' answer on checkpoint rules.
 
 ## Decisions
@@ -29,6 +30,9 @@ This repository is public: no secrets, personal details or private messages here
 | D14 | 2026-12-30 | One pot per fix, earliest seal takes it (provisional) | Sharing the pot would reward running many hotkeys |
 | D15 | 2026-12-30 | Settings are an allowlist; SQLFluff's Jinja templates are off | Some tool settings load and run code |
 | D16 | 2026-12-30 | A tool version that fails a trivial input makes a claim unjudged | Our setup problems must not pay or punish anyone |
+| D17 | 2026-12-30 | A fix is new if its pull request number is higher than any seen just after the seal. Refines D5 | Needs git only; numbers cannot be backdated, dates can |
+| D18 | 2026-12-30 | When we cannot tell whether the fix or the seal came first, the claim does not pay | A small unfairness to miners beats paying for copied fixes |
+| D19 | 2026-12-30 | The log stores seals, never open claims | It can be published live without giving answers away |
 
 Changing a decision: add a new row that names the one it replaces. Do not edit old rows.
 
@@ -45,6 +49,7 @@ Changing a decision: add a new row that names the one it replaces. Do not edit o
 | Q8 | How often does a solver find a mistake when it is not told there is one? | Live claims from Jan 1 |
 | Q9 | Which kinds of change are most likely to be wrong, so we ask about those first? | Look at the 105 pairs behind Gate 1b |
 | Q10 | Does "unearned share is burned" work in SDK 11? | Local chain, before Gate 2 |
+| Q11 | About 30 changes a day are far more than miners can study well. Which should be asked about? | With Q9, before testnet |
 
 ## Facts worth not re-learning
 
@@ -57,3 +62,4 @@ Changing a decision: add a new row that names the one it replaces. Do not edit o
 
 - **2026-12-30:** Repository started with design documents.
 - **2026-12-30:** Gate 1 stopped the first design. Gate 1b passed a harder task. Checker built, design documents rewritten.
+- **2026-12-30:** Merge watcher and claim store built. A real Black story replays from merge to settlement (`examples/rewind.py`).

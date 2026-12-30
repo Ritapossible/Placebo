@@ -23,10 +23,24 @@ class Workspace:
         return self.root / "env" / tool / "bin" / "python"
 
     def git(self, tool, *args):
-        r = subprocess.run(["git", "-C", str(self.repo(tool)), *args], capture_output=True, text=True, errors="replace")
+        r = self._git(tool, *args)
         if r.returncode:
             raise RuntimeError(f"git {args[0]} failed for {tool}: {r.stderr.strip()[:300]}")
         return r.stdout.strip()
+
+    def _git(self, tool, *args):
+        try:
+            return subprocess.run(["git", "-C", str(self.repo(tool)), *args], capture_output=True, text=True, errors="replace",
+                                  timeout=300, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+        except subprocess.TimeoutExpired:
+            raise RuntimeError(f"git {args[0]} took too long for {tool}") from None
+
+    def contains(self, tool, head, commit):
+        """Is `commit` part of the history of `head`?"""
+        r = self._git(tool, "merge-base", "--is-ancestor", commit, head)
+        if r.returncode > 1:
+            raise RuntimeError(f"cannot compare commits of {tool}: {r.stderr.strip()[:300]}")
+        return r.returncode == 0
 
     def setup(self, tool, since):
         """Clone the tool, or fetch new commits, and install its dependencies."""

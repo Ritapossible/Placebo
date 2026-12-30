@@ -33,32 +33,42 @@ def transpile(text, read=None, write=None, **flags):
     if text == "?": return [extra.QUESTION]
     return [BODY]
 '''
+DAY0 = 1_790_000_000
 GOOD, BROKEN = MAIN.replace("BODY", "text.upper()"), MAIN.replace("BODY", 'text.upper().replace("-", "")')
 STEPS = [("start", GOOD, "?"), ("change", BROKEN, "?"), ("comment", BROKEN + "# tidy\n", "?"), ("unrelated", BROKEN + "# tidy\n", "QUESTION"),
          ("helper", BROKEN + "def _unused(): pass\n", "QUESTION"), ("fix dashes", GOOD, "QUESTION"), ("comment again", GOOD + "# done\n", "QUESTION")]
+
+
+def git(repo, *a, day=0):
+    when = f"{DAY0 + day * 86400} +0000"
+    env = {"PATH": "/usr/bin:/bin", "HOME": str(repo), "GIT_COMMITTER_DATE": when, "GIT_AUTHOR_DATE": when}
+    return subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.com", *a],
+                          check=True, capture_output=True, text=True, env=env).stdout.strip()
+
+
+def commit(repo, title, main, question, day):
+    (repo / "sqlglot").mkdir(parents=True, exist_ok=True)
+    (repo / "sqlglot" / "__init__.py").write_text(main)
+    (repo / "sqlglot" / "extra.py").write_text(f"QUESTION = {question!r}\n")
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "--allow-empty", "-m", title, day=day)
+    return git(repo, "rev-parse", "HEAD")
+
+
+def fake_env(root):
+    python = root / "env" / "sqlglot" / "bin"
+    python.mkdir(parents=True)
+    (python / "python").symlink_to(sys.executable)
 
 
 @pytest.fixture(scope="session")
 def history(tmp_path_factory):
     root = tmp_path_factory.mktemp("home")
     repo = root / "repos" / "sqlglot"
-    (repo / "sqlglot").mkdir(parents=True)
-
-    def git(*a, when=0):
-        env = {"PATH": "/usr/bin:/bin", "HOME": str(root), "GIT_COMMITTER_DATE": f"{1_790_000_000 + when * 86400} +0000", "GIT_AUTHOR_DATE": f"{1_790_000_000 + when * 86400} +0000"}
-        return subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.com", *a], check=True, capture_output=True, text=True, env=env).stdout.strip()
-
-    git("init", "-q", "-b", "main")
-    commits = []
-    for day, (title, main, question) in enumerate(STEPS):
-        (repo / "sqlglot" / "__init__.py").write_text(main)
-        (repo / "sqlglot" / "extra.py").write_text(f"QUESTION = {question!r}\n")
-        git("add", "-A")
-        git("commit", "-q", "-m", title, when=day * 5)
-        commits.append(git("rev-parse", "HEAD"))
-    python = root / "env" / "sqlglot" / "bin"
-    python.mkdir(parents=True)
-    (python / "python").symlink_to(sys.executable)
+    repo.mkdir(parents=True)
+    git(repo, "init", "-q", "-b", "main")
+    commits = [commit(repo, title, main, question, day * 5) for day, (title, main, question) in enumerate(STEPS)]
+    fake_env(root)
     return Workspace(root), commits
 
 

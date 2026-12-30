@@ -21,7 +21,8 @@ Read [PROJECT_MEMORY.md](PROJECT_MEMORY.md) first, then the current phase in [PL
 ## Commands
 
 `pytest` runs the tests in a few seconds. `placebo setup` then `placebo check examples/gate1b` replays real history.
-Run both after changing anything in `placebo/checker/`. On 2026-12-30 the replay gave 15 settled, 27 open and 1 unlinked.
+Run both after changing anything in `placebo/checker/`. After changing `placebo/tasks/`, also run `python examples/rewind.py`:
+three honest claims settle, one cheat closes as `no_mistake` and one expires. On 2026-12-30 the replay gave 15 settled, 27 open and 1 unlinked.
 
 ## Bittensor version
 

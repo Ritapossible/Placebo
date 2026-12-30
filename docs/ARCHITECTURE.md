@@ -1,6 +1,6 @@
 # Architecture
 
-**Built:** the checker and its command line. **Planned:** everything else.
+**Built:** the checker, the merge watcher, the task store and their command line. **Planned:** everything else.
 
 ```
  GitHub (read only)
@@ -33,8 +33,8 @@
 | **Sandbox** | Runs one claim on one version. No network, limits on time and memory | Built: `checker/sandbox.py`. Container still to do |
 | **Adapter** | Runs inside the tool's environment and returns its output | Built: `checker/adapter.py` |
 | **Verdict** | Finds the fix, checks the placebos, applies the settlement rules | Built: `checker/verdict.py` |
-| **Watcher** | Finds newly merged changes; checks when a fix's pull request was opened | Planned |
-| **Task store** | Tasks, seals, reveals and verdicts in SQLite, each record linked by hash to the one before | Planned |
+| **Watcher** | Finds newly merged changes, notes what was public after each seal, settles open claims | Built: `tasks/watcher.py`. Uses git only, no API key |
+| **Task store** | Tasks, seals, reveals and verdicts in SQLite, built from a log where each entry includes the hash of the one before | Built: `tasks/store.py` |
 | **Miner API** | Plain HTTP with requests signed by hotkeys (SDK 11 style) | Planned |
 | **Scorer** | Turns verdicts into weights. Same input, same output, no network | Planned |
 | **Chain** | All SDK calls in one module, because version 11 is new and may shift | Planned |
@@ -47,6 +47,10 @@
   trivial input. If not, the claim is `unjudged`.
 - **No language model decides anything.** Anyone can re-run a verdict.
 
+- **The log gives nothing away.** It holds seals, not open claims, so it can be published at any time. `placebo audit` rebuilds
+  the tables from the log and compares. An operator could still rewrite the whole log, so its last hash must be published
+  regularly. That is planned.
+
 ## Finding the fix cheaply
 
 Running a claim on every later commit would be slow. The checker first tries the last version in the window. If that is still wrong, the claim is
@@ -57,15 +61,17 @@ open after two versions. Otherwise it searches by halving. Each version runs twi
 
 ```
 placebo/
-  cli.py                 placebo setup | check
-  checker/               built, see above
+  cli.py                 placebo setup | check | watch | seal | reveal | status | audit
+  checker/               judges one claim
+  tasks/                 watcher and store
   tools/                 pinned dependencies for each tool
+examples/rewind.py       one real story from merge to settlement
 examples/gate1b/         43 claims frozen before their fixes were opened
 gate1/  gate1b/          the two go/no-go tests: scripts and raw results
 tests/                   rules, cheats and sandbox, on a small fake tool
 ```
 
-Still to come: `tasks/`, `scoring/`, `chain/`, `validator.py`, `miner.py`, `miners/` and `rounds/`.
+Still to come: `scoring/`, `chain/`, `validator.py`, `miner.py`, `miners/` and `rounds/`.
 
 ## Deployment
 

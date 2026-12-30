@@ -6,8 +6,8 @@ Placebo is a design for a Bittensor subnet. When an open-source project merges a
 new code gets wrong. They seal the input and the exact output it should give. If the maintainers later fix that mistake,
 their fix proves the miner right.
 
-> **Status (2026-12-30): the checker works, the subnet does not exist yet.** There is no validator, miner or
-> testnet subnet so far. The schedule is in [PLAN.md](PLAN.md).
+> **Status (2026-12-30): the checker, merge watcher and claim store work. The subnet does not exist yet.** There is no
+> network validator, miner or testnet subnet so far. The schedule is in [PLAN.md](PLAN.md).
 
 Built for the 2026 Bittensor Global Hackathon, Track 1: Build a Subnet.
 
@@ -36,6 +36,8 @@ A claim is data, never code: a tool, its settings, an input and the exact expect
 | The maintainers' later fix, to the same files | right |
 | The last version in a 60-day window | still right |
 
+The fix must also be newer than the claim. If its pull request was already open when the claim was sealed, it does not count.
+
 A miner cannot submit "anything but today's output", because there is nowhere to write it.
 
 ## Try it
@@ -48,6 +50,13 @@ uv venv && uv pip install -e '.[dev]'
 .venv/bin/placebo setup black                            # clone Black and install its dependencies
 .venv/bin/placebo check examples/gate1b/m12_1.json       # judge the example above
 ```
+
+To see a whole round, `.venv/bin/python examples/rewind.py` replays that story: Black is rewound to the merge, honest and
+cheating claims are sealed, and time moves on until the real fix lands.
+
+To follow the real projects, `placebo watch` opens a task for every new merge. `placebo status` lists them, `placebo seal`
+and `placebo reveal` handle claims, and `placebo audit` checks that the stored history was not changed. These are for local
+trials: miners' signatures are not checked yet.
 
 `placebo setup` with no name prepares all four tools. Then `placebo check examples/gate1b` replays all 43 claims.
 History moves on, so claims that are open today may settle later.

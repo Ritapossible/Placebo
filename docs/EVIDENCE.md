@@ -17,6 +17,8 @@ Every number used in public has a row here.
 | E11 | The finished checker settles 15 of the 43 frozen claims, covering 8 of 20 changes | `placebo check examples/gate1b`, 2026-12-30 | Counts any later fix to a shared file, so it is higher than E9. Changes as history moves on |
 | E12 | Replaying 43 claims took 66 seconds | Same run, 4 cores | Four tools, already installed |
 | E13 | 73 of 105 later fixes came within 14 days | Gate 1b supply scan, four projects | All pairs found by script, not only the ones our solver found |
+| E14 | The new-fix rule would refuse 1 of the 15 settled claims for certain (`m17_3`), leaving the same 8 changes. `m20` is in doubt: work on its fix began the day of the change | `gate1b/already_public.py`, 2026-12-30 | Compared with pull requests merged by then; the live watcher also sees open ones, so it may refuse more |
+| E15 | 96 product changes merged in the last 3 days: 53 SQLFluff, 33 Black, 7 Pylint, 3 SQLGlot | `placebo watch --once --back 3`, 2026-12-30 | Three days, holiday week. Many cannot be shown as text in, text out |
 
 ## First trial (E1, E2)
 

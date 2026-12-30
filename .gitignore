@@ -21,3 +21,6 @@ __pycache__/
 
 # packaging
 *.egg-info/
+
+# miners' secret salts
+*.salt
