@@ -54,3 +54,14 @@ with another expected output than the maintainers chose.
 ## Result
 
 Not run yet.
+
+## Amendments
+
+**B1, 2026-12-30, before opening any later fix.** 43 cases are frozen in `gate1b/cases.py`. Three changes
+have none: `m06`, `m11` and `m15` cannot be shown as text in, text out. (`m11` needs a dbt project.)
+They count as misses. Two leaks to check afterwards:
+- `m09` edits lines that `m02` added, so `m09` may be the later fix of `m02`. The solver read both. The
+  `m02` cases avoid what `m09` showed.
+- While the sample was being drawn, the solver saw the name of one sqlfluff test file being run.
+
+If more than 10% of the 20 are affected, results are also reported without them.

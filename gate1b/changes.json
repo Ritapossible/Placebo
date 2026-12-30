@@ -1,0 +1,102 @@
+[
+ {
+  "id": "m01",
+  "project": "sqlglot",
+  "first": "a0baa2200b77617ece1b7de94b5333a250287861"
+ },
+ {
+  "id": "m02",
+  "project": "sqlglot",
+  "first": "70a5027e8637e28225577260e2f532da9c9821f2"
+ },
+ {
+  "id": "m03",
+  "project": "sqlfluff",
+  "first": "e6f74de9d139ea5385afe4d89af7d8ac75b4bba4"
+ },
+ {
+  "id": "m04",
+  "project": "sqlglot",
+  "first": "8709510f9a097d937e3058b82ededfe703625801"
+ },
+ {
+  "id": "m05",
+  "project": "sqlglot",
+  "first": "79716c77ffb007c09482ee2ddcf08b8ccf4c127f"
+ },
+ {
+  "id": "m06",
+  "project": "sqlfluff",
+  "first": "12770a1d60a343a05284608e4cbc4acbaae85e1c"
+ },
+ {
+  "id": "m07",
+  "project": "black",
+  "first": "fd990f08f2acb75dbb41e8ffcf3f8de627b987c1"
+ },
+ {
+  "id": "m08",
+  "project": "sqlglot",
+  "first": "eef45a566c8cf764dff6a20ca7068e3cdab33b08"
+ },
+ {
+  "id": "m09",
+  "project": "sqlglot",
+  "first": "c18a250655ef9df7b0812783594179688e6556af"
+ },
+ {
+  "id": "m10",
+  "project": "sqlfluff",
+  "first": "50ceffd254b4f4281beb18a359b3d8355ea819b4"
+ },
+ {
+  "id": "m11",
+  "project": "sqlfluff",
+  "first": "12bd877d982fef41f9c953c871a7d9ebf282c53e"
+ },
+ {
+  "id": "m12",
+  "project": "black",
+  "first": "45f05c97caf3b0a8ea4bf13197edf25e75d42fbb"
+ },
+ {
+  "id": "m13",
+  "project": "black",
+  "first": "b7007ba8e96125a42237325920b0be0f30923382"
+ },
+ {
+  "id": "m14",
+  "project": "black",
+  "first": "be5bd84990751f5852e0c228e6887d95d7548c08"
+ },
+ {
+  "id": "m15",
+  "project": "sqlfluff",
+  "first": "dc27832b1d46038d2aaf21369930db08746b62f3"
+ },
+ {
+  "id": "m16",
+  "project": "sqlfluff",
+  "first": "fbc0eacfddb3239a8805f7fa73f602b90327081c"
+ },
+ {
+  "id": "m17",
+  "project": "pylint",
+  "first": "8402d01e758f133a84ec446661be579d96793ac9"
+ },
+ {
+  "id": "m18",
+  "project": "black",
+  "first": "ddce02661901aad3b4ec309bfb9ed82b86a4626f"
+ },
+ {
+  "id": "m19",
+  "project": "black",
+  "first": "c61c1db94a712346dd7029d297f3fccfb9fa4dd9"
+ },
+ {
+  "id": "m20",
+  "project": "pylint",
+  "first": "28c2a43aa464bb7001061fec15eebc71ee6d8733"
+ }
+]
