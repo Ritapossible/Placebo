@@ -53,7 +53,48 @@ live race.
 
 ## Result
 
-Not run yet.
+**Run on 2026-12-30. Stop: Placebo as designed should not be built.**
+
+| Measure | Result | Mark |
+|---|---|---|
+| Bugs that build, run and get valid controls | 19 of 20 | go |
+| Solver tests that fail before and pass after the real fix | 19 of 19 | stop (over 80%) |
+| Cheating tests paid by our full score | 6 of 76 | stop, unless a general rule fixes it |
+
+The unused bug is `b12`. Its maintainers decided the behaviour was intended and changed only the docs.
+
+**1. The task is too easy.** One coding agent, with one attempt per bug, solved every usable bug. Miners
+would have little to compete on. The rules above did not say whether "success" meant the before/after
+check or our full score. By the full score it is 15 of 19 (79%), just inside the mark. We use the
+stricter reading, because the question was whether one model call already solves the task, and it does.
+
+**2. The wrong-fix check pays some cheats.** Tests paid, out of 19 bugs:
+
+| Test | Usual before/after check | Placebo and wrong fixes |
+|---|---|---|
+| Honest solver | 19 | 15 |
+| "A file changed" | 19 | 0 |
+| "Not today's output" | 19 | 6 (`b06 b07 b11 b13 b14 b20`) |
+| Always fail | 0 | 0 |
+| Always pass | 0 | 0 |
+
+The placebo stopped the "file changed" test every time. "Not today's output" got through where the wrong
+fixes simply brought the original bug back.
+
+**3. It refuses honest tests.** `b04 b05 b10 b19` pass on the real fix but score zero. In `b05` and
+`b10` the merged fix also changed things the issue never mentioned, and our wrong fixes broke those
+parts. We did not trace the cause for `b04` and `b19`.
+
+**4. An attempted repair, chosen after seeing the results.** Count only wrong fixes whose failure differs
+from the original bug, and need at least two. That pays no cheats on the 16 bugs left, but refuses 7
+of 16 honest tests. It would need a fresh sample before anyone trusted it.
+
+**Limits.** One solver, 19 bugs, and issue reports that were often very detailed. The same agent wrote the
+tests, the cheats and the checker. Solver tests were run three times on `before` and `after` with no
+mixed results; runs on the controls were done once. Time and cost per bug were not measured.
+
+Reproduce with `gate1/`: `maint.py`, `controls.py`, `cheats/make.py`, `judge.py`, then
+`table.py --tighter`. The raw verdicts are in `gate1/results.json`.
 
 ## Amendments
 
@@ -72,3 +113,8 @@ was drawn and dropped, and why. Two were dropped by judgement as not being bug r
 19 fail on the snapshot as intended. `b03` (pandas) was committed before its build finished, so it was
 not yet checked there. The solver could run code on the snapshot, and used that to rewrite `b20` once
 when its first draft did not reproduce the bug.
+
+**A4, 2026-12-30, after the fixes were opened.** The control builder and the cheats were written after the
+solver tests were frozen, with the fixes in view. At most 14 candidate wrong fixes were tried per bug and at
+most 6 kept. The `b04` "not today's output" test had a mistake that made it fail everywhere; it was
+corrected and `b04` was judged again (still not paid). `b03` was later confirmed to fail on its snapshot.

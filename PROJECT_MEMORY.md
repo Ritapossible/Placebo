@@ -5,8 +5,8 @@ This repository is public: no secrets, personal details or private messages here
 
 ## Now
 
-- **Phase:** Gate 1, not started.
-- **Next step:** build the sampler in `docs/GATE1.md`, freeze the 20-bug list, run it.
+- **Phase:** Gate 1 finished on 2026-12-30. Result: **stop**. See `docs/GATE1.md`.
+- **Next step:** owner decides whether to change the idea or replace it. Do not start the subnet before that.
 - **Blocked on others:** testnet TAO; organisers' answer on checkpoint rules.
 
 ## Decisions
@@ -21,6 +21,7 @@ This repository is public: no secrets, personal details or private messages here
 | D6 | 2026-12-30 | Old bugs are for testing only and never earn on-chain weight | Their fixes can be looked up |
 | D7 | 2026-12-30 | No language model in the scoring path | Judges and miners can re-run every score |
 | D8 | 2026-12-30 | MIT licence | Chosen by the repository owner; the rules require open source |
+| D9 | 2026-12-30 | Do not build Placebo as designed | Gate 1: one model call solved 19 of 19 usable bugs, and the wrong-fix check paid 6 cheats and refused 4 honest tests |
 
 Changing a decision: add a new row that names the one it replaces. Do not edit old rows.
 
@@ -28,9 +29,9 @@ Changing a decision: add a new row that names the one it replaces. Do not edit o
 
 | # | Question | Settled by |
 |---|---|---|
-| Q1 | Can a strong model already solve most of these in one try? | Gate 1 |
-| Q2 | How many real bugs can be built and run automatically? | Gate 1 |
-| Q3 | How often does an honest test lose because maintainers chose different behaviour? | Gate 1, then live data |
+| Q1 | Can a strong model already solve most of these in one try? | Answered: yes, 19 of 19 usable bugs |
+| Q2 | How many real bugs can be built and run automatically? | Answered: 19 of 20 |
+| Q3 | How often does an honest test lose because maintainers chose different behaviour? | Not seen in 19 bugs; 4 honest tests lost to our own wrong fixes instead |
 | Q4 | How do we split a reward when many miners send near-identical tests? | Simulation before Gate 2 |
 | Q5 | How do checkpoints affect prize eligibility? | Organisers |
 | Q7 | Would anyone pay for this? | Talk to at least three possible users before the pitch |

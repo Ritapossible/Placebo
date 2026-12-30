@@ -1,0 +1,130 @@
+{
+ "b01": {
+  "wrong_3: mutate pandas/core/generic.py:1483 Constant": true,
+  "wrong_4: mutate pandas/core/generic.py:1482 Call": true,
+  "wrong_5: take back pandas/core/generic.py:1489-1489": false,
+  "wrong_6: take back pandas/core/generic.py:1482-1486": true
+ },
+ "b02": {
+  "wrong_3: mutate sympy/core/expr.py:1400 Call": true,
+  "wrong_4: mutate sympy/core/expr.py:1402 Call": true,
+  "wrong_5: mutate sympy/core/expr.py:1404 Call": true
+ },
+ "b03": {
+  "wrong_3: take back pandas/core/dtypes/cast.py:74-74": true,
+  "wrong_4: mutate pandas/core/dtypes/cast.py:464 Call": true,
+  "wrong_5: take back pandas/core/dtypes/cast.py:463-464": true,
+  "wrong_6: mutate pandas/core/dtypes/dtypes.py:1592 Compare": false,
+  "wrong_7: mutate pandas/core/dtypes/cast.py:464 Call": true,
+  "wrong_8: mutate pandas/core/dtypes/cast.py:463 Call": true
+ },
+ "b04": {
+  "wrong_3: mutate src/_pytest/capture.py:662 Call": true,
+  "wrong_4: mutate src/_pytest/capture.py:414 Constant": true,
+  "wrong_5: mutate src/_pytest/capture.py:221 BoolOp": true,
+  "wrong_6: mutate src/_pytest/capture.py:393 Compare": true,
+  "wrong_7: mutate src/_pytest/capture.py:392 Compare": true,
+  "wrong_8: mutate src/_pytest/capture.py:521 Call": true
+ },
+ "b05": {
+  "wrong_3: mutate sympy/printing/smtlib.py:603 IfExp": true,
+  "wrong_4: mutate sympy/printing/smtlib.py:615 Call": true,
+  "wrong_5: mutate sympy/printing/smtlib.py:615 BoolOp": true,
+  "wrong_6: mutate sympy/printing/smtlib.py:615 Compare": true,
+  "wrong_7: mutate sympy/printing/smtlib.py:610 Compare": true,
+  "wrong_8: take back sympy/printing/smtlib.py:513-517": true
+ },
+ "b06": {
+  "wrong_3: mutate src/black/files.py:104 Call": true
+ },
+ "b07": {
+  "wrong_3: mutate src/_pytest/fixtures.py:1344 Compare": false,
+  "wrong_4: mutate src/_pytest/fixtures.py:1350 Call": true
+ },
+ "b08": {
+  "wrong_3: mutate src/sqlfluff/core/config/file.py:70 Call": true,
+  "wrong_4: take back src/sqlfluff/core/config/file.py:65-70": true,
+  "wrong_5: mutate src/sqlfluff/core/config/file.py:73 Call": true,
+  "wrong_6: take back src/sqlfluff/core/config/file.py:72-73": true,
+  "wrong_7: mutate src/sqlfluff/core/config/file.py:70 BoolOp": true
+ },
+ "b09": {
+  "wrong_3: mutate src/sqlfluff/dialects/dialect_postgres.py:4534 Constant": true,
+  "wrong_4: mutate src/sqlfluff/dialects/dialect_postgres.py:4533 Call": true,
+  "wrong_5: mutate src/sqlfluff/dialects/dialect_postgres.py:4534 Call": true,
+  "wrong_6: mutate src/sqlfluff/dialects/dialect_postgres.py:4536 Call": true,
+  "wrong_7: mutate src/sqlfluff/dialects/dialect_postgres.py:4536 Constant": true,
+  "wrong_8: mutate src/sqlfluff/dialects/dialect_postgres.py:4537 Constant": true
+ },
+ "b10": {
+  "wrong_3: mutate sympy/geometry/polygon.py:1137 Compare": true,
+  "wrong_4: take back sympy/geometry/polygon.py:2724-2726": true,
+  "wrong_5: mutate sympy/geometry/polygon.py:2726 Call": true,
+  "wrong_6: take back sympy/geometry/polygon.py:2660-2660": true,
+  "wrong_7: mutate sympy/geometry/polygon.py:1139 Call": true,
+  "wrong_8: mutate sympy/geometry/polygon.py:1137 Compare": true
+ },
+ "b11": {
+  "wrong_3: take back src/_pytest/pytester.py:1400-1407": false,
+  "wrong_4: mutate src/_pytest/pytester.py:1400 Compare": false,
+  "wrong_5: mutate src/_pytest/pytester.py:1400 Constant": false
+ },
+ "b13": {
+  "wrong_3: mutate networkx/drawing/nx_pylab.py:2122 Call": false,
+  "wrong_4: mutate networkx/drawing/nx_pylab.py:2121 Call": false,
+  "wrong_5: mutate networkx/drawing/nx_pylab.py:2122 Call": true,
+  "wrong_6: mutate networkx/drawing/nx_pylab.py:2122 Call": true,
+  "wrong_7: mutate networkx/drawing/nx_pylab.py:2118 Compare": false,
+  "wrong_8: mutate networkx/drawing/nx_pylab.py:2122 Call": true
+ },
+ "b14": {
+  "wrong_3: mutate xarray/core/dataset.py:8871 BoolOp": true,
+  "wrong_4: mutate xarray/core/dataset.py:8876 BoolOp": false,
+  "wrong_5: mutate xarray/core/dataset.py:8871 Compare": false,
+  "wrong_6: mutate xarray/core/dataset.py:8871 Compare": false,
+  "wrong_7: take back xarray/core/dataset.py:8869-8872": true,
+  "wrong_8: mutate xarray/core/dataset.py:8876 BoolOp": true
+ },
+ "b15": {
+  "wrong_3: mutate sqlglot/generators/postgres.py:404 Call": true,
+  "wrong_4: mutate sqlglot/generators/postgres.py:404 Call": true,
+  "wrong_5: mutate sqlglot/generators/postgres.py:404 Constant": true,
+  "wrong_6: mutate sqlglot/generators/postgres.py:404 Call": true
+ },
+ "b16": {
+  "wrong_3: mutate src/black/files.py:326 Compare": true,
+  "wrong_4: mutate src/black/files.py:326 Compare": true
+ },
+ "b17": {
+  "wrong_3: mutate pydantic/mypy.py:661 Constant": true,
+  "wrong_4: mutate pydantic/mypy.py:533 Constant": true,
+  "wrong_5: take back pydantic/mypy.py:660-662": true,
+  "wrong_6: take back pydantic/mypy.py:532-533": true,
+  "wrong_7: take back pydantic/mypy.py:678-679": true,
+  "wrong_8: mutate pydantic/mypy.py:660 Constant": true
+ },
+ "b18": {
+  "wrong_3: mutate sqlglot/parsers/snowflake.py:1150 Call": true,
+  "wrong_4: mutate sqlglot/parsers/snowflake.py:1151 Call": true,
+  "wrong_5: take back sqlglot/parsers/snowflake.py:1144-1154": true,
+  "wrong_6: mutate sqlglot/parsers/snowflake.py:1148 Call": false,
+  "wrong_7: mutate sqlglot/parsers/snowflake.py:1145 Call": true,
+  "wrong_8: mutate sqlglot/parsers/snowflake.py:1150 Call": true
+ },
+ "b19": {
+  "wrong_3: mutate pylint/checkers/variables.py:998 BoolOp": true,
+  "wrong_4: mutate pylint/checkers/variables.py:1048 BoolOp": true,
+  "wrong_5: mutate pylint/checkers/variables.py:1048 Call": true,
+  "wrong_6: mutate pylint/checkers/variables.py:1041 Call": true,
+  "wrong_7: mutate pylint/checkers/variables.py:1049 Call": true,
+  "wrong_8: mutate pylint/checkers/variables.py:1045 Constant": true
+ },
+ "b20": {
+  "wrong_3: mutate src/black/linegen.py:3457 Compare": false,
+  "wrong_4: mutate src/black/linegen.py:3444 Call": false,
+  "wrong_5: mutate src/black/linegen.py:3433 Compare": true,
+  "wrong_6: mutate src/black/linegen.py:3437 Compare": false,
+  "wrong_7: mutate src/black/linegen.py:3437 BoolOp": true,
+  "wrong_8: mutate src/black/linegen.py:3436 Compare": false
+ }
+}

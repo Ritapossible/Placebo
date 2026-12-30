@@ -10,6 +10,8 @@ Every number used in public has a row here.
 | E4 | 16 of 23 issues had more than an hour before the first pull request | 24 issues drawn from 16 projects, closed Dec 8–22 2026 | Small sample; pull requests found by text search, so some may be missed |
 | E5 | In 7 of those 23, one account opened both the issue and the pull request | Same sample as E4 | Same limits |
 | E6 | Best published results found: 52.5% (SWT-bench Lite) and 63.0% (TDD-Bench Verified) | [arXiv 2508.06365](https://arxiv.org/html/2508.06365v2) | Newer models may do better; not checked independently |
+| E7 | One coding agent wrote a test that passes the usual before/after check for 19 of 19 usable bugs | [Gate 1](GATE1.md) | One solver; detailed issue reports |
+| E8 | Our wrong-fix check paid 6 of 19 "not today's output" tests and refused 4 of 19 honest ones | [Gate 1](GATE1.md) | Controls were built automatically, up to 6 per bug |
 
 ## First trial (E1, E2)
 
