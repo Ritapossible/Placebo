@@ -15,3 +15,6 @@ __pycache__/
 # local state
 .state/
 *.sqlite*
+
+# gate1 scratch
+__pycache__/

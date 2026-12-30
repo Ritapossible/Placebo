@@ -66,4 +66,9 @@ list is committed" does not hold. It did not see any fix, fix file name or maint
 text is today's version, which may have been edited since it opened.
 
 **Selection.** The frame held 532 issues. The 20 bugs are in `gate1/bugs.json`, with every issue that
-was drawn and dropped, and why. Three were dropped by judgement as not being bug reports.
+was drawn and dropped, and why. Two were dropped by judgement as not being bug reports.
+
+**A3, 2026-12-30, before opening any fix.** All 20 solver tests are in `gate1/solver/`, one attempt each.
+19 fail on the snapshot as intended. `b03` (pandas) was committed before its build finished, so it was
+not yet checked there. The solver could run code on the snapshot, and used that to rewrite `b20` once
+when its first draft did not reproduce the bug.
