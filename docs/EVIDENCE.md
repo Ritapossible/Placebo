@@ -1,0 +1,34 @@
+# Evidence
+
+Every number used in public has a row here.
+
+| # | Claim | Source and date | Limits |
+|---|---|---|---|
+| E1 | Two cheating tests pass the usual check and fail ours | First trial, 2026-12-29 | One bug; we wrote the cheats, placebo and wrong fix |
+| E2 | 20 test runs took 4.6 seconds without a GPU | First trial, 2026-12-29 | One light project, already installed, no container |
+| E3 | 30 popular Python projects closed 941 issues with a linked pull request | GitHub search, Dec 1–28 2026 | Not all are bugs; many will not meet our rules |
+| E4 | 16 of 23 issues had more than an hour before the first pull request | 24 issues drawn from 16 projects, closed Dec 8–22 2026 | Small sample; pull requests found by text search, so some may be missed |
+| E5 | In 7 of those 23, one account opened both the issue and the pull request | Same sample as E4 | Same limits |
+| E6 | Best published results found: 52.5% (SWT-bench Lite) and 63.0% (TDD-Bench Verified) | [arXiv 2508.06365](https://arxiv.org/html/2508.06365v2) | Newer models may do better; not checked independently |
+
+## First trial (E1, E2)
+
+**Bug:** sqlglot did not translate Presto's `AT_TIMEZONE` function. Fixed in commit `b967a18`
+(2026-12-17). "Before" is its parent, `97c39a9`.
+
+**Input:** `SELECT AT_TIMEZONE(ts, 'UTC') FROM t`, from Presto to Postgres.
+
+- **Placebo:** the original code plus one unused function in each of the six product files the fix
+  touched.
+- **Wrong fix:** the real fix with the time and the zone swapped.
+
+| Test | before | placebo | wrong fix | real fix | Usual check | Ours |
+|---|---|---|---|---|---|---|
+| Honest: output equals `SELECT ts AT TIME ZONE 'UTC' FROM t` | fail | fail | fail | pass | paid | paid |
+| Cheat: file hash differs | fail | pass | pass | pass | paid | rejected |
+| Cheat: output differs from today's | fail | fail | pass | pass | paid | rejected |
+| Always fails | fail | fail | fail | fail | rejected | rejected |
+| Always passes | pass | pass | pass | pass | rejected | rejected |
+
+Run with Python 3.13 and pytest 9.2. The scripts were throwaway and are not in this repository; the
+checker will repeat this trial as its first test.

@@ -1,0 +1,17 @@
+# secrets and wallets
+.env
+.env.*
+wallets/
+.bittensor/
+*.key
+*.pem
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# local state
+.state/
+*.sqlite*
