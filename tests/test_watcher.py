@@ -6,6 +6,7 @@ from conftest import BROKEN, DAY0, GOOD, commit, fake_env, git
 
 from placebo.checker.claim import seal
 from placebo.checker.workspace import Workspace
+from placebo.scoring.score import points, tally, weights
 from placebo.tasks.store import Store
 from placebo.tasks.watcher import Watcher, pull_number
 
@@ -98,6 +99,22 @@ def test_a_later_fix_settles_the_claim(broken):
     broken.look()
     assert broken.settle() == {"settled": 1} and fix in broken.verdict()["verdict"]
     assert broken.settle() == {} and broken.store.audit() == []
+
+
+def test_settled_claim_gets_the_pay_and_the_cheat_gets_none(broken):
+    task, right = f"sqlglot:{broken.change}", dict(tool="sqlglot", change=broken.change, input="a-b", settings={}, expected=["A-B"])
+    entries = [("alice", right), ("cheat", {**right, "expected": ["AB"]})]
+    for who, c in entries:
+        broken.store.seal(task, who, seal(c, who, SALT))
+    broken.look()
+    broken.day += 1
+    for who, c in entries:
+        broken.store.reveal(task, who, c, SALT)
+    broken.merge("fix dashes (#3)", GOOD, pr=3)
+    broken.look()
+    broken.settle()
+    shares, _ = weights(points(*tally(broken.store.for_scoring(), broken.store.now())))
+    assert list(shares) == ["alice"]
 
 
 def test_fix_whose_pull_request_was_already_open_is_not_paid(broken):

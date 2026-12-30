@@ -1,0 +1,8 @@
+change                          S2      S3      S6
+as assumed                      0.1%    8.9%    916.5% 
+guesses right 0.2%              0.0%    4.2%    916.5% 
+guesses right 1%                0.7%    24.7%   916.5% 
+guesses right 2%                4.6%    56.8%   916.5% 
+honest finds 15%                0.5%    73.1%   872.0% 
+honest claims on 15% of changes 0.0%    2.5%    842.8% 
+3% of changes get a fix         0.2%    45.8%   1006.8%

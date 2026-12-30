@@ -6,7 +6,7 @@ Placebo is a design for a Bittensor subnet. When an open-source project merges a
 new code gets wrong. They seal the input and the exact output it should give. If the maintainers later fix that mistake,
 their fix proves the miner right.
 
-> **Status (2026-12-30): the checker, merge watcher and claim store work. The subnet does not exist yet.** There is no
+> **Status (2026-12-30): the checker, merge watcher, claim store and scorer work. The subnet does not exist yet.** There is no
 > network validator, miner or testnet subnet so far. The schedule is in [PLAN.md](PLAN.md).
 
 Built for the 2026 Bittensor Global Hackathon, Track 1: Build a Subnet.
@@ -68,6 +68,9 @@ History moves on, so claims that are open today may settle later.
 - With this harder task the same agent found the mistake in 6 of 20 merged changes. [Gate 1b](docs/GATE1B.md)
 - That agent was told each change had a mistake. In real use most do not, so finds will be rarer.
 
+- On 2026-12-30 we sealed our first 17 real claims, on changes merged that day. The hashes are in [`live/`](live/README.md). None has
+  settled yet, and many may turn out wrong.
+
 Every number has a source in [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
 ## Documents
@@ -79,6 +82,7 @@ Every number has a source in [docs/EVIDENCE.md](docs/EVIDENCE.md).
 | [docs/MECHANISM.md](docs/MECHANISM.md) | Task rules, settlement, rewards |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, what is built, code layout |
 | [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) | Each attack, its defence, and what stays unsolved |
+| [docs/SIMULATION.md](docs/SIMULATION.md) | Does the reward rule pay finders and starve cheats? |
 | [docs/GATE1.md](docs/GATE1.md), [docs/GATE1B.md](docs/GATE1B.md) | The two go/no-go tests, with rules fixed before they ran |
 | [docs/EVIDENCE.md](docs/EVIDENCE.md) | Every number we quote and where it came from |
 | [docs/SUBMISSION.md](docs/SUBMISSION.md) | Hackathon requirements and checklist |

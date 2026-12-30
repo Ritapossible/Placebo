@@ -19,6 +19,8 @@ Every number used in public has a row here.
 | E13 | 73 of 105 later fixes came within 14 days | Gate 1b supply scan, four projects | All pairs found by script, not only the ones our solver found |
 | E14 | The new-fix rule would refuse 1 of the 15 settled claims for certain (`m17_3`), leaving the same 8 changes. `m20` is in doubt: work on its fix began the day of the change | `gate1b/already_public.py`, 2026-12-30 | Compared with pull requests merged by then; the live watcher also sees open ones, so it may refuse more |
 | E15 | 96 product changes merged in the last 3 days: 53 SQLFluff, 33 Black, 7 Pylint, 3 SQLGlot | `placebo watch --once --back 3`, 2026-12-30 | Three days, holiday week. Many cannot be shown as text in, text out |
+| E16 | 17 claims on 7 of 20 fresh changes sealed on 2026-12-30 | [`live/2026-12-30.json`](../live/2026-12-30.json) | None settled yet. Our own solver, an AI coding agent. Every claim is wrong on its change today, which is necessary but proves nothing |
+| E17 | In simulation, guessers with 64 hotkeys earn 0.1% of an honest miner, or 8.9% if they replace every hotkey daily | [SIMULATION.md](SIMULATION.md) | Assumed inputs. The second number ranged from 2.5% to 73.1% when we changed one assumption at a time |
 
 ## First trial (E1, E2)
 

@@ -10,8 +10,8 @@ All dates below are UTC+8.
 | Dec 30 | **Gate 1 and 1b** | Done. First design stopped, harder task passed |
 | Dec 30–31 | **Checker** | Done Dec 30: one command judges a claim against a tool's real history |
 | Jan 1–2 | Watcher and store | Done Dec 30: new merges are found, seals and reveals are stored, fixes that were already public are refused |
-| Jan 1 on | Start real claims early | Claims on fresh changes are sealed daily, because proof takes weeks |
-| Jan 3–4 | Scorer and simulation | Reward numbers chosen; many-hotkey and guessing miners do not come out ahead |
+| Dec 30 on | Start real claims early | Started Dec 30 with 17 claims. Claims on fresh changes are sealed daily, because proof takes weeks |
+| Jan 3–4 | Scorer and simulation | Done Dec 30, with one open weakness (`docs/SIMULATION.md`). Reward numbers chosen; many-hotkey and guessing miners do not come out ahead |
 | Jan 5–6 | Validator and miner on a local chain | Honest miner earns, three cheating miners get zero weight |
 | Jan 7–8 | Testnet, and the container sandbox | Subnet ID live, first weights set, tools cannot read the validator's files |
 | Jan 9–12 | More projects, one outside miner | At least two more tools; one miner that is not ours |

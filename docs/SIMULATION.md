@@ -44,4 +44,44 @@ Copied claims need no simulation: a copy either cannot be opened, is `known`, or
 
 ## Result
 
-Not run yet.
+**Passed on 2026-12-30 with accuracy squared, `K = 50` and `T = 0.043`.** Plain accuracy failed S3 at every `K`. Run it again with
+`python simulation/simulate.py`.
+
+```
+K    power  T       S1     S2     S3     S4     S5     S6
+5    1      1.172   107.7% 3.2%   113.6% 0.3%   2.5%   452.3% fail
+20   1      1.138   86.9%  3.3%   65.1%  0.2%   2.6%   452.9% fail
+50   1      1.074   64.2%  3.4%   38.2%  0.1%   2.7%   455.2% fail
+100  1      0.982   46.7%  3.7%   24.0%  0.1%   2.9%   458.5% fail
+5    2      0.052   127.1% 0.1%   101.7% 0.1%   0.0%   907.0% fail
+20   2      0.049   82.9%  0.1%   28.7%  0.0%   0.0%   910.4% fail
+50   2      0.043   44.9%  0.1%   8.9%   0.0%   0.1%   916.5% PASS
+100  2      0.036   23.8%  0.1%   3.4%   0.0%   0.1%   925.5% PASS
+```
+
+S3 is the weak spot. It passes with 8.9% against a limit of 10%.
+
+## How fragile is it?
+
+Added after seeing the result, so there are no pass marks. Each row changes one assumption and keeps the chosen rule
+(`simulation/sensitivity.py`).
+
+```
+change                          S2      S3      S6
+as assumed                      0.1%    8.9%    916.5% 
+guesses right 0.2%              0.0%    4.2%    916.5% 
+guesses right 1%                0.7%    24.7%   916.5% 
+guesses right 2%                4.6%    56.8%   916.5% 
+honest finds 15%                0.5%    73.1%   872.0% 
+honest claims on 15% of changes 0.0%    2.5%    842.8% 
+3% of changes get a fix         0.2%    45.8%   1006.8%
+```
+
+- **Guessing from hotkeys with a record does not pay** in any row (S2).
+- **Throwaway hotkeys can pay** (S3) if honest miners are weaker than we assume, mistakes are rarer, or guesses are luckier. The
+  formula alone does not stop this. Replacing 64 hotkeys every day must also be made slow or expensive by the chain's
+  registration limits and cost. We have not measured those yet.
+- **The better miner takes nearly everything** (S6): finding twice as much earns about nine times as much. That may discourage newcomers.
+- **A newcomer earns almost nothing at first.** One find and no misses gives about 1% of full pay.
+
+The simulation shows how the rule behaves under these assumptions. It is not evidence about real miners.

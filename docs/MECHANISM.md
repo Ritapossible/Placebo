@@ -1,7 +1,7 @@
 # Mechanism
 
-Steps 1 and 3 to 6 are built and run locally: see `placebo/tasks/` and `placebo/checker/`. Sending tasks to miners, checking
-their signatures, publishing and rewards are design. Numbers marked *(provisional)* will be
+Steps 1 and 3 to 6 are built and run locally: see `placebo/tasks/` and `placebo/checker/`. Rewards are built too. Sending
+tasks to miners, checking their signatures and publishing are design. Numbers marked *(provisional)* will be
 set by simulation before Gate 2.
 
 ## One round
@@ -61,12 +61,18 @@ up, so this does not rely on dates, which authors can set. When we cannot tell w
 
 ## Rewards *(provisional)*
 
+Built in `placebo/scoring/`, and tested in [a simulation](SIMULATION.md) whose pass marks were fixed first.
+
 - **One pot per fix, not per claim.** Every claim settled by the same later commit competes for one pot.
 - **The earliest seal takes the pot.** Ties are split. Splitting it among all finders would reward running many hotkeys.
-- **Accuracy matters.** A miner's total is multiplied by the share of its closed claims that settled. This makes guessing costly.
-- **Recent work counts more.** Totals fade over time *(half-life to be simulated)*.
-- **When nothing has settled,** the unearned share goes to the subnet owner's slot to be burned, not to miners.
-  How to do this in SDK 11 still needs checking.
+- **Accuracy counts twice.** A miner's pots are multiplied by its accuracy squared: `fixes found / (fixes found + misses + 50)`. The 50 is
+  a handicap that every hotkey starts with, so throwing away a bad record does not help much.
+- **Recent work counts more.** Pots and records lose half their value every 30 days.
+- **Unearned pay is burned.** When there is too little good work, the rest goes to the subnet owner's slot to be burned, not to
+  miners. How to do this in SDK 11 still needs checking.
+
+`known`, `unjudged` and `void` claims neither pay nor count as misses. Known weak spot: many throwaway hotkeys can still profit under
+some assumptions, so the chain's registration cost has to do part of the work.
 
 Weights use the chain's commit-reveal so other validators cannot copy fresh ones.
 

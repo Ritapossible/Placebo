@@ -13,7 +13,8 @@
 | Claim an answer that comes and goes | Must stay wrong on the placebos | Tested: `test_flicker_before_the_fix_is_refused`. We sample placebos, not all |
 | Inputs with random or endless output | Two runs must agree; time limit | Tested: `test_random_output_is_refused`, `test_slow_input_is_stopped` |
 | Profit from a version that is broken in our setup | Health check, then `unjudged` | Tested: `test_a_version_that_does_not_start_is_neither_a_win_nor_a_loss` |
-| Flood us with guesses | Three claims per change, and wrong claims lower a miner's accuracy | Cap tested: `test_at_most_three_claims_per_change`. Accuracy designed |
+| Flood us with guesses | Three claims per change, and wrong claims lower a miner's accuracy | Tested: `test_at_most_three_claims_per_change`, `test_misses_lower_pay`. Simulated: S2 |
+| Throw away hotkeys to escape a bad record | Every hotkey starts with a handicap | **Open.** Simulated: S3 passes narrowly and fails under other assumptions. Needs the chain's registration cost |
 | Never open a seal once the guess looks bad | Unopened seals count as misses | Tested: `test_unrevealed_seals_are_closed_as_misses` |
 | Guess yes/no answers | Finding an input that is wrong is still the work; the cap limits luck | Open: watch the hit rate on `parses` claims |
 | Predict a planned feature instead of a mistake | The fix's pull request must be opened after the seal | Tested: `test_fix_whose_pull_request_was_already_open_is_not_paid`. Open: roadmaps and issues are public too |
@@ -25,7 +26,7 @@
 | Copy a public fix or bug report | Short window after the merge; pull request must be newer than the seal | Tested: `test_fix_pushed_before_the_seal_is_not_paid`, `test_pull_request_opened_after_the_seal_but_before_our_look_is_not_paid`. Open for bug reports filed inside the window, and for fixes pushed without naming their pull request (common in SQLGlot) |
 | Copy another miner's seal | The seal includes the hotkey | Tested: `test_copied_seal_neither_blocks_the_owner_nor_opens_for_the_copier` |
 | Pretend to be another miner | Requests signed by hotkeys | Designed. The local commands check no signature |
-| Run many hotkeys with one solver | One pot per fix, earliest seal takes it | Designed. Extra hotkeys still buy extra guesses |
+| Run many hotkeys with one solver | One pot per fix, earliest seal takes it | Tested: `test_earliest_seal_takes_the_pot`. Simulated: S1. Extra hotkeys still buy extra guesses |
 
 ## Insiders
 

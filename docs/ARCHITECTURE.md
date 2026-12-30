@@ -1,6 +1,6 @@
 # Architecture
 
-**Built:** the checker, the merge watcher, the task store and their command line. **Planned:** everything else.
+**Built:** the checker, the merge watcher, the task store, the scorer and their command line. **Planned:** everything else.
 
 ```
  GitHub (read only)
@@ -36,7 +36,7 @@
 | **Watcher** | Finds newly merged changes, notes what was public after each seal, settles open claims | Built: `tasks/watcher.py`. Uses git only, no API key |
 | **Task store** | Tasks, seals, reveals and verdicts in SQLite, built from a log where each entry includes the hash of the one before | Built: `tasks/store.py` |
 | **Miner API** | Plain HTTP with requests signed by hotkeys (SDK 11 style) | Planned |
-| **Scorer** | Turns verdicts into weights. Same input, same output, no network | Planned |
+| **Scorer** | Turns verdicts into weights. Same input, same output, no network | Built: `scoring/score.py` |
 | **Chain** | All SDK calls in one module, because version 11 is new and may shift | Planned |
 
 ## Principles
@@ -61,17 +61,20 @@ open after two versions. Otherwise it searches by halving. Each version runs twi
 
 ```
 placebo/
-  cli.py                 placebo setup | check | watch | seal | reveal | status | audit
+  cli.py                 placebo setup | check | watch | seal | reveal | status | weights | audit
   checker/               judges one claim
   tasks/                 watcher and store
+  scoring/               rewards
   tools/                 pinned dependencies for each tool
+live/                    seals of our real claims
+simulation/              reward simulation
 examples/rewind.py       one real story from merge to settlement
 examples/gate1b/         43 claims frozen before their fixes were opened
 gate1/  gate1b/          the two go/no-go tests: scripts and raw results
 tests/                   rules, cheats and sandbox, on a small fake tool
 ```
 
-Still to come: `scoring/`, `chain/`, `validator.py`, `miner.py`, `miners/` and `rounds/`.
+Still to come: `chain/`, `validator.py`, `miner.py`, `miners/` and `rounds/`.
 
 ## Deployment
 

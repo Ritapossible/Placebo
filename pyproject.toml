@@ -17,7 +17,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["placebo", "placebo.checker", "placebo.tasks"]
+packages = ["placebo", "placebo.checker", "placebo.tasks", "placebo.scoring"]
 
 [tool.setuptools.package-data]
 placebo = ["tools/*.txt"]

@@ -5,9 +5,11 @@ This repository is public: no secrets, personal details or private messages here
 
 ## Now
 
-- **Phase:** the checker (`placebo/checker/`), merge watcher and claim store (`placebo/tasks/`) are built and tested. No scorer,
-  miner, network validator or subnet yet. No real claims have been sealed.
-- **Next step:** seal real claims on fresh merges as soon as possible, because proof takes weeks. Then the scorer and simulation.
+- **Phase:** checker, merge watcher, claim store and scorer are built and tested. 17 real claims were sealed on 2026-12-30 (`live/`).
+  No miner, network validator or subnet yet.
+- **Live claims:** reveal to our store between 2026-12-31 03:46 and 2027-01-01 03:45 UTC. The claims and salts are private; the owner
+  holds the backup. Never commit them before they settle or expire.
+- **Next step:** validator and miner on a local chain (Gate 2). Check registration limits and burning in SDK 11.
 - **Blocked on others:** testnet TAO; organisers' answer on checkpoint rules.
 
 ## Decisions
@@ -33,6 +35,7 @@ This repository is public: no secrets, personal details or private messages here
 | D17 | 2026-12-30 | A fix is new if its pull request number is higher than any seen just after the seal. Refines D5 | Needs git only; numbers cannot be backdated, dates can |
 | D18 | 2026-12-30 | When we cannot tell whether the fix or the seal came first, the claim does not pay | A small unfairness to miners beats paying for copied fixes |
 | D19 | 2026-12-30 | The log stores seals, never open claims | It can be published live without giving answers away |
+| D20 | 2026-12-30 | Pay = faded pots × accuracy squared, with a handicap of 50 misses per hotkey. Settles D14 | The simplest setting that passed `docs/SIMULATION.md` |
 
 Changing a decision: add a new row that names the one it replaces. Do not edit old rows.
 
@@ -43,13 +46,15 @@ Changing a decision: add a new row that names the one it replaces. Do not edit o
 | Q1 | Can a strong model already solve most of these in one try? | Answered: yes, 19 of 19 usable bugs |
 | Q2 | How many real bugs can be built and run automatically? | Answered: 19 of 20 |
 | Q3 | How often does an honest test lose because maintainers chose different behaviour? | Not seen in 19 bugs; 4 honest tests lost to our own wrong fixes instead |
-| Q4 | How do we split a reward when many miners find the same mistake? | Provisional answer in D14; simulate before Gate 2 |
+| Q4 | How do we split a reward when many miners find the same mistake? | Answered: D14, simulated in S1 |
 | Q5 | How do checkpoints affect prize eligibility? | Organisers |
 | Q7 | Would anyone pay for this? | Talk to at least three possible users before the pitch |
 | Q8 | How often does a solver find a mistake when it is not told there is one? | Live claims from Jan 1 |
 | Q9 | Which kinds of change are most likely to be wrong, so we ask about those first? | Look at the 105 pairs behind Gate 1b |
 | Q10 | Does "unearned share is burned" work in SDK 11? | Local chain, before Gate 2 |
 | Q11 | About 30 changes a day are far more than miners can study well. Which should be asked about? | With Q9, before testnet |
+| Q12 | Do the chain's registration limits make throwaway hotkeys too slow or expensive? | Local chain, before Gate 2 |
+| Q13 | Is a reward where the best miner takes nearly everything good for newcomers? | Before testnet |
 
 ## Facts worth not re-learning
 
@@ -63,3 +68,4 @@ Changing a decision: add a new row that names the one it replaces. Do not edit o
 - **2026-12-30:** Repository started with design documents.
 - **2026-12-30:** Gate 1 stopped the first design. Gate 1b passed a harder task. Checker built, design documents rewritten.
 - **2026-12-30:** Merge watcher and claim store built. A real Black story replays from merge to settlement (`examples/rewind.py`).
+- **2026-12-30:** First 17 live claims sealed. Scorer built; simulation passed narrowly.

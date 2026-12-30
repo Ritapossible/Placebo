@@ -11,6 +11,7 @@ from .checker.claim import BadClaim, check as check_claim, seal as make_seal
 from .checker.tools import TOOLS
 from .checker.verdict import Checker
 from .checker.workspace import Workspace
+from .scoring.score import points, tally, weights as shares_of
 from .tasks.store import Refused, Store, new_salt
 from .tasks.watcher import Watcher
 
@@ -38,6 +39,7 @@ def main(argv=None):
         m.add_argument("claim", type=Path)
         m.add_argument("--hotkey", required=True)
     sub.add_parser("status", help="show open tasks and claims by result")
+    sub.add_parser("weights", help="show each hotkey's share of the reward")
     sub.add_parser("audit", help="check that the stored history was not changed")
     a = p.parse_args(argv)
     ws = Workspace(a.home)
@@ -55,7 +57,7 @@ def main(argv=None):
         ws.root.mkdir(parents=True, exist_ok=True)
         store = Store(ws.root / "store.sqlite")
         try:
-            return {"watch": watch, "seal": seal, "reveal": reveal, "status": status, "audit": audit}[a.cmd](a, ws, store)
+            return {"watch": watch, "seal": seal, "reveal": reveal, "status": status, "weights": weights, "audit": audit}[a.cmd](a, ws, store)
         except (Refused, BadClaim) as e:
             print(f"refused: {e}", file=sys.stderr)
             return 1
@@ -120,6 +122,14 @@ def status(a, ws, store):
         print(f"{t['tool']:9}{t['change'][:10]}  {f'{left / 3600:.1f}h left to seal' if left > 0 else 'revealing':18} {t['n']} sealed  {t['title'][:70]}")
     for r in store.rows("SELECT status, count(*) AS n FROM seals GROUP BY status ORDER BY n DESC"):
         print(f"{r['n']} {r['status']}")
+    return 0
+
+
+def weights(a, ws, store):
+    shares, burned = shares_of(points(*tally(store.for_scoring(), store.now())))
+    for hotkey, share in sorted(shares.items(), key=lambda x: -x[1]):
+        print(f"{share:7.2%}  {hotkey}")
+    print(f"{burned:7.2%}  burned")
     return 0
 
 

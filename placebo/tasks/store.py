@@ -195,6 +195,13 @@ class Store:
                 raise Refused("already closed")
             self._record("close", id=seal_id, status=status, verdict=verdict)
 
+    def for_scoring(self):
+        """Every seal with what the scorer needs."""
+        closed = {json.loads(r["body"])["id"]: r["time"] for r in self.rows("SELECT time, body FROM log WHERE kind='close'")}
+        out = self.rows("SELECT seals.id, hotkey, seals.time AS sealed, status, verdict, tool FROM seals JOIN tasks ON tasks.id=task ORDER BY seals.id")
+        return [{"hotkey": r["hotkey"], "sealed": r["sealed"], "status": r["status"], "tool": r["tool"],
+                 "fix": json.loads(r["verdict"] or "{}").get("fix"), "closed": closed.get(r["id"])} for r in out]
+
     # checking
 
     def audit(self):

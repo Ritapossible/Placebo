@@ -12,6 +12,7 @@ from pathlib import Path
 
 from placebo.checker.claim import seal
 from placebo.checker.workspace import Workspace
+from placebo.scoring.score import points, tally, weights
 from placebo.tasks.store import Store
 from placebo.tasks.watcher import Watcher, pull_number
 
@@ -27,6 +28,9 @@ with tempfile.TemporaryDirectory() as tmp:
     (root / "repos").mkdir()
     os.symlink(real.root / "env", root / "env")
     subprocess.run(["git", "clone", "-q", "--bare", str(real.repo("black")), str(root / "upstream")], check=True)
+    # The clone only copies our own branches; the newest versions are under origin/.
+    subprocess.run(["git", "-C", str(root / "upstream"), "fetch", "-q", "--update-shallow", str(real.repo("black")),
+                    "refs/remotes/origin/HEAD:refs/heads/newest"], check=True)
 
     def move_to(t):
         """Show the watcher the project as it was at time t: its newest version and the pull requests merged so far."""
@@ -63,4 +67,6 @@ with tempfile.TemporaryDirectory() as tmp:
     for r in store.rows("SELECT hotkey, status, verdict FROM seals ORDER BY id"):
         v = json.loads(r["verdict"])
         print(f"  {r['hotkey']:7} {r['status']:11} {v.get('fix_title') or v['reason']}")
+    shares, burned = weights(points(*tally(store.for_scoring(), store.now())))
+    print("pay:", {who: f"{share:.2%}" for who, share in shares.items()}, f"burned {burned:.2%}")
     print("audit:", store.audit() or "ok")
