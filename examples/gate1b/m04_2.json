@@ -1,0 +1,12 @@
+{
+ "tool": "sqlglot",
+ "change": "8709510f9a097d937e3058b82ededfe703625801",
+ "input": "SELECT DATE_DIFF(a, b, WEEK(MONDAY))",
+ "settings": {
+  "read": "bigquery",
+  "write": "postgres"
+ },
+ "expected": [
+  "SELECT CAST(EXTRACT(days FROM (DATE_TRUNC('WEEK', CAST(a AS TIMESTAMP)) - DATE_TRUNC('WEEK', CAST(b AS TIMESTAMP)))) / 7 AS BIGINT)"
+ ]
+}

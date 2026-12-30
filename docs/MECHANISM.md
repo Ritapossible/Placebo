@@ -1,92 +1,79 @@
 # Mechanism
 
-Status: design. Numbers marked *(provisional)* will be set by simulation before Gate 2.
+Settlement (steps 5 and 6) is built: see `placebo/checker/`. The rest is design. Numbers marked *(provisional)* will be
+set by simulation before Gate 2.
 
 ## One round
 
-1. **Open.** The validator sees a new issue on an allowed repository and freezes a snapshot `S0` of
-   the default branch.
-2. **Ask.** It sends every miner the issue text and the snapshot reference.
-3. **Seal.** Within the window, a miner sends a commitment:
-   `sha256(task_id | hotkey | bundle_hash | salt)`. The bundle is one pytest file.
-4. **Reveal.** After the window closes, miners send the bundle and salt. A mismatch scores zero.
-5. **Wait.** The task stays open until a fix is merged, or expires after 14 days *(provisional)*.
-   Expired tasks score nobody up or down.
-6. **Judge.** When a fix merges, the validator builds the controls and runs every test.
-7. **Publish.** It publishes the tests, controls, results and scores, then sets weights.
+1. **Open.** The validator sees a change merged into an allowed project. It must touch product code.
+2. **Ask.** It sends every miner the project name and the commit.
+3. **Seal.** Within 6 hours *(provisional)* a miner sends up to three seals. A seal is a hash of the claim, the miner's
+   hotkey and a random salt.
+4. **Reveal.** After the window closes, miners send the claims and salts to the validator. It checks the format and that each claim
+   is wrong on the merged change. Claims stay private until they settle or expire.
+5. **Watch.** As the project moves on, the validator runs open claims against newer versions.
+6. **Settle.** When a claim turns right, the validator finds the commit that did it and applies the rules below.
+7. **Publish.** Settled and expired claims are published with their verdicts, and weights are updated.
 
-## Which bugs count
+## A claim
 
-At intake, a task needs:
-- an issue on the repository allowlist, not labelled as security
-- no linked fix or pull request yet
+| Field | Meaning |
+|---|---|
+| `tool` | One of the allowed tools |
+| `change` | The merged commit |
+| `input` | Text given to the tool |
+| `settings` | Options from a fixed list for that tool |
+| `expected` | The exact output it should give |
 
-At settlement, it also needs:
-- a merged pull request that closes the issue
-- a different author for the issue and the fix
-- a fix that changes product code and adds or changes a test, because that test checks our controls
-- the maintainers' new test failing before the fix and passing after it, in our sandbox
+Claims are data, not code. That is why this only covers tools that turn text into text: formatters, linters, parsers and
+translators. Today: Black, SQLFluff, SQLGlot and Pylint.
 
-Tasks that miss any of these are dropped for everyone, and the reason is published.
+## Settlement rules
 
-## The window
+| Result | When |
+|---|---|
+| `settled` | All rules below hold. The only result that pays |
+| `open` | No version so far gives the expected output |
+| `no_mistake` | The merged change already gave the expected output |
+| `unlinked` | It was fixed, but in files the merged change did not touch |
+| `flickers` | It was right on a commit before the fix, so the fix proves nothing |
+| `unsteady` | The tool gave different answers, or none in time |
+| `unjudged` | A version of the tool does not work in our environment. Nobody gains or loses |
+| `invalid` | Breaks the format rules |
 
-The window closes at the earliest of:
-- 60 minutes after the issue opened *(provisional)*
-- the first public sign of a fix: a linked pull request, or a commit that mentions the issue
+To settle, a claim must be wrong on the merged change, right at the end of the 60-day window *(provisional)* or on the
+newest version if sooner, and wrong on the placebos in between. The commit where it turns right must change a Python file that the merged
+change also touched.
 
-If the fix appears first, the task is dropped. In our small sample, 16 of 23 issues had more than an
-hour before the first pull request.
+**Placebos** are real commits between the merged change and the fix. The search for the fix visits some, and we add up to
+three more, spread out. We do not check every one, so a very short flicker can be missed.
 
-## Versions of the code
+**Not built yet:** the fix must also be new. If its pull request was already open when the claim was sealed, the claim is
+dropped, because the answer may have been copied.
 
-| Name | How it is made | Test must |
-|---|---|---|
-| `S0` | Snapshot at intake | fail |
-| `before` | Parent of the merged fix | fail |
-| `placebo` | `before`, plus edits to the same files that keep behaviour: renamed locals, unused helpers, comments, reordered definitions | fail |
-| `wrong_1..k` | The real fix with part of it reverted or altered | fail (graded) |
-| `after` | The merged fix | pass |
+## Rewards *(provisional)*
 
-**Checking the controls (D4).** We run the maintainers' own new test on each control. If it passes
-on a placebo or a wrong fix, that control is thrown away. A task needs at least one valid placebo
-and one valid wrong fix.
+- **One pot per fix, not per claim.** Every claim settled by the same later commit competes for one pot.
+- **The earliest seal takes the pot.** Ties are split. Splitting it among all finders would reward running many hotkeys.
+- **Accuracy matters.** A miner's total is multiplied by the share of its closed claims that settled. This makes guessing costly.
+- **Recent work counts more.** Totals fade over time *(half-life to be simulated)*.
+- **When nothing has settled,** the unearned share goes to the subnet owner's slot to be burned, not to miners.
+  How to do this in SDK 11 still needs checking.
 
-**What counts as a fail.** The test runs and raises an error or a failed assertion. A test that
-cannot be collected, times out or gets skipped is invalid, not a fail. Each run is repeated three
-times *(provisional)*, and mixed results count as invalid.
-
-## Score for one task
-
-```
-gate  = fails on S0 AND before AND every placebo, AND passes on after     (0 or 1)
-sharp = wrong fixes rejected / valid wrong fixes                          (0 to 1)
-score = gate * sharp^2            (0 if sharp < 0.5)                      (provisional)
-```
-
-A test that merely says "the output is not today's output" passes on any wrong fix that changes that
-output, so its `sharp` falls.
-
-## From scores to weights
-
-- Each miner keeps a moving average over settled tasks it was asked, tied to its hotkey. No answer
-  scores zero for that task.
-- Each task has a fixed reward pot, so sending more tests cannot create more reward.
-- Near-identical tests share one slot in the pot. The grouping rule is open question Q4.
-- Weights use the chain's commit-reveal so other validators cannot copy fresh ones.
+Weights use the chain's commit-reveal so other validators cannot copy fresh ones.
 
 ## Useful before the proof arrives
 
-A buyer wants the test now, and the proof comes later. The planned answer:
-- the test goes out as soon as it is revealed, with checks we can already do: it fails on `S0`,
-  gives the same result every time, and touches the code named in the report
-- it carries the miner's record: how many of its past tests held up when the fix landed
-
-Such a test is labelled **unproven** until the fix merges.
+A project wants to hear about a mistake now, but proof can take weeks. At reveal we can already show that a claim is well formed, that
+the tool really gives that output, and how often this miner has been right before. Such a claim is labelled
+**unproven** until it settles.
 
 ## Known limits
 
-- Bugs that are never fixed never settle.
-- Maintainers can choose behaviour the miner did not expect, and an honest test then loses.
-- A merged fix can itself be wrong. We measure agreement with maintainers, not absolute truth.
-- No failing test does not mean the report is false.
+- **Finds are rare.** By our estimate about 7% of changes with tests got a later fix within our sample period.
+- **Proof is slow.** The changes solved in Gate 1b were fixed 6 to 56 days later.
+- **Exact output is strict.** A miner can spot a real mistake and lose by writing the output slightly differently from
+  the maintainers. In Gate 1b, 1 of 43 cases lost to a fix that changed the output to something else.
+- A mistake that is never fixed never settles.
+- We measure agreement with the maintainers, not absolute truth.
+- "Same file" is a loose link. The later fix may repair something older than the merged change.

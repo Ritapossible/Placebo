@@ -1,0 +1,13 @@
+{
+ "tool": "sqlfluff",
+ "change": "50ceffd254b4f4281beb18a359b3d8355ea819b4",
+ "input": "SELECT ${my-name}\n",
+ "settings": {
+  "dialect": "databricks",
+  "param_style": "databricks",
+  "params": {
+   "my-name": "x"
+  }
+ },
+ "expected": "parses"
+}

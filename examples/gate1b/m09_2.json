@@ -1,0 +1,12 @@
+{
+ "tool": "sqlglot",
+ "change": "c18a250655ef9df7b0812783594179688e6556af",
+ "input": "SELECT a #>> '{b,c}' FROM t",
+ "settings": {
+  "read": "postgres",
+  "write": "doris"
+ },
+ "expected": [
+  "SELECT GET_JSON_STRING(a, '$.b.c') FROM t"
+ ]
+}

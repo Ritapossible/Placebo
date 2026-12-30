@@ -1,0 +1,12 @@
+{
+ "tool": "sqlglot",
+ "change": "c18a250655ef9df7b0812783594179688e6556af",
+ "input": "SELECT QUANTILE_CONT(x, 0.5) FROM t",
+ "settings": {
+  "read": "duckdb",
+  "write": "doris"
+ },
+ "expected": [
+  "SELECT PERCENTILE(x, 0.5) FROM t"
+ ]
+}

@@ -7,12 +7,14 @@ All dates below are UTC+8.
 
 | Dates | Phase | Done when |
 |---|---|---|
-| Dec 30–31 | **Gate 1**: 20 real bugs | Result written in `docs/GATE1.md`: go or stop |
-| Jan 1–2 | Sandbox and checker | One command judges a test against all versions of one bug |
-| Jan 3–4 | Control builder | Placebos and wrong fixes are generated and self-checked |
+| Dec 30 | **Gate 1 and 1b** | Done. First design stopped, harder task passed |
+| Dec 30–31 | **Checker** | Done Dec 30: one command judges a claim against a tool's real history |
+| Jan 1–2 | Watcher and store | New merges are found, seals and reveals are stored, a fix's pull request date is checked |
+| Jan 1 on | Start real claims early | Claims on fresh changes are sealed daily, because proof takes weeks |
+| Jan 3–4 | Scorer and simulation | Reward numbers chosen; many-hotkey and guessing miners do not come out ahead |
 | Jan 5–6 | Validator and miner on a local chain | Honest miner earns, three cheating miners get zero weight |
-| Jan 7–8 | Testnet | Subnet ID live, first weights set |
-| Jan 9–12 | Live bugs | First live task settled by a real merged fix; one outside miner invited |
+| Jan 7–8 | Testnet, and the container sandbox | Subnet ID live, first weights set, tools cannot read the validator's files |
+| Jan 9–12 | More projects, one outside miner | At least two more tools; one miner that is not ours |
 | Jan 13–14 | Attack it ourselves | Every row in the threat model has a test or an honest "not solved" |
 | by Jan 15 | Checkpoint 3 post on X | Link sent through the organisers' form before 23:59 |
 | Jan 15–16 | Judge page, video, pitch | A fresh reader can reproduce the main claim in five minutes |
@@ -24,11 +26,10 @@ After submission, keep the validator and miners running at least until winners a
 
 ## Gates
 
-- **Gate 1, Dec 31.** Pass marks are in `docs/GATE1.md`. If it fails, we stop or change the idea.
-  **Result, Dec 30: stop.** Gate 1b, same day: go for a harder task. The dates above need redoing.
+- **Gate 1 and 1b, Dec 30.** Done. See `docs/GATE1.md` and `docs/GATE1B.md`.
 - **Gate 2, Jan 6.** If cheating miners still earn on the local chain, fix that before testnet.
-- **Gate 3, Jan 12.** If no live task has settled, narrow to the two or three busiest repos and say
-  so plainly in the submission.
+- **Gate 3, Jan 12.** If no live claim has settled, the demo leads with replayed history and shows live claims as sealed
+  and waiting. The submission says so plainly.
 
 ## Runs in parallel, started early
 
@@ -41,14 +42,13 @@ After submission, keep the validator and miners running at least until winners a
 
 1. Dashboard (keep a static results page)
 2. Second validator run by us
-3. Miner confidence scores
-4. More than one kind of wrong fix per bug
-5. More than five repos
+3. More than four tools
+4. An outside miner
 
-**Never cut:** sealed answers, the sandbox, at least one placebo and one wrong fix per bug, cheating
-miners in the demo, a live testnet subnet.
+**Never cut:** sealed claims, the sandbox, placebos, cheating miners in the demo, a live testnet subnet.
 
 ## Demo moment
 
-A cheating test passes the usual before/after check. The placebo runs. Its reward drops to zero, and
-the subnet's weights show it.
+A change to a real tool was merged and looked fine. A miner's sealed claim says it is wrong. Later commits go by, the placebos,
+and the claim stays wrong. Then the maintainers' own fix lands and the claim turns right. The cheating miners get nothing, and the
+subnet's weights show it.

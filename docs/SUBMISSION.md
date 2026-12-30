@@ -17,7 +17,7 @@ From the [official page](https://www.hackquest.io/hackathons/2026-Bittensor-Glob
 | Criterion | Weight | Our answer lives in |
 |---|---|---|
 | Incentive mechanism design | 30% | `MECHANISM.md`, `THREAT_MODEL.md`, cheating miners in the demo |
-| Technical execution | 25% | Testnet subnet, published rounds, one-command check |
+| Technical execution | 25% | Checker (built), testnet subnet and published rounds (planned) |
 | Market relevance and commercial potential | 15% | Pitch (to write) |
 | Suitability for Bittensor | 10% | Pitch: hard to produce, cheap to check |
 | Scalability and economic sustainability | 10% | Pitch (to write) |

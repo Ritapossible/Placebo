@@ -14,8 +14,13 @@ Every number used in public has a row here.
 | E8 | Our wrong-fix check paid 6 of 19 "not today's output" tests and refused 4 of 19 honest ones | [Gate 1](GATE1.md) | Controls were built automatically, up to 6 per bug |
 | E9 | With no bug report, the same agent found the mistake in 6 of 20 merged changes | [Gate 1b](GATE1B.md) | It was told each change had one; four projects |
 | E10 | 150 later bug fixes edited lines added by a recent change, in 14 projects over about 11 weeks | [Gate 1b](GATE1B.md) | Counted by script; includes some that are not real mistakes |
+| E11 | The finished checker settles 15 of the 43 frozen claims, covering 8 of 20 changes | `placebo check examples/gate1b`, 2026-12-30 | Counts any later fix to a shared file, so it is higher than E9. Changes as history moves on |
+| E12 | Replaying 43 claims took 66 seconds | Same run, 4 cores | Four tools, already installed |
+| E13 | 73 of 105 later fixes came within 14 days | Gate 1b supply scan, four projects | All pairs found by script, not only the ones our solver found |
 
 ## First trial (E1, E2)
+
+This tested the first design, which was dropped after Gate 1.
 
 **Bug:** sqlglot did not translate Presto's `AT_TIMEZONE` function. Fixed in commit `b967a18`
 (2026-12-17). "Before" is its parent, `97c39a9`.
@@ -34,5 +39,4 @@ Every number used in public has a row here.
 | Always fails | fail | fail | fail | fail | rejected | rejected |
 | Always passes | pass | pass | pass | pass | rejected | rejected |
 
-Run with Python 3.13 and pytest 9.2. The scripts were throwaway and are not in this repository; the
-checker will repeat this trial as its first test.
+Run with Python 3.13 and pytest 9.2. The scripts were throwaway and are not in this repository.

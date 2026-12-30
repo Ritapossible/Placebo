@@ -1,47 +1,65 @@
 # Placebo
 
-**Tests that fail until the bug is really fixed.**
+**Find what a just-merged code change got wrong, before the maintainers do.**
 
-Placebo is a Bittensor subnet design where miners turn fresh bug reports into failing tests,
-sealed before any public fix exists. The answer key is the fix the project's own maintainers
-merge later.
+Placebo is a design for a Bittensor subnet. When an open-source project merges a change, miners look for an input the
+new code gets wrong. They seal the input and the exact output it should give. If the maintainers later fix that mistake,
+their fix proves the miner right.
 
-> **Status (2026-12-30): changing the task.** There is no subnet, validator or miner yet.
-> [Gate 1](docs/GATE1.md) showed that the design described below is too easy: one coding agent solved all 19
-> usable bugs. [Gate 1b](docs/GATE1B.md) tested a harder task, finding what a just-merged change got wrong
-> with no bug report, and the same agent managed 6 of 20. The rest of this page still describes the old design.
+> **Status (2026-12-30): the checker works, the subnet does not exist yet.** There is no validator, miner or
+> testnet subnet so far. The schedule is in [PLAN.md](PLAN.md).
 
 Built for the 2026 Bittensor Global Hackathon, Track 1: Build a Subnet.
 
-## The idea
+## One real example
 
-A bug report is a claim. A failing test is evidence. The usual check for such a test is "it fails
-before the fix and passes after". That check can be cheated: a test that only notices *the file
-changed* passes it too.
+On 2026-11-12 the formatter Black merged a crash fix (`45f05c9`). This input was then wrong:
 
-So Placebo runs every test against four kinds of code:
+```python
+try:
+    a  # fmt: skip
+except E: a; b  # fmt: skip
+```
 
-| Version of the code | The test must |
+Black added more blank lines each time it ran. Our solver, a coding agent, found this from the change with no bug
+report. It was told the change had a mistake somewhere, but not what. Its answer was committed before anyone opened the later
+fix, which the maintainers had merged 19 days after the change (`2503de1`).
+
+## How a claim is judged
+
+A claim is data, never code: a tool, its settings, an input and the exact expected output.
+
+| Version of the tool | The claim must be |
 |---|---|
-| The original, with the bug | fail |
-| A **placebo**: code changed, bug still there | fail |
-| A **wrong fix**: behaviour changed, still incorrect | fail |
-| The maintainers' real fix | pass |
+| The merged change | wrong |
+| Later commits that did not fix it: the **placebos** | still wrong |
+| The maintainers' later fix, to the same files | right |
+| The last version in a 60-day window | still right |
 
-## First trial
+A miner cannot submit "anything but today's output", because there is nowhere to write it.
 
-One real bug, five hand-written tests, run 2026-12-29. "Paid" means the test would have earned a reward.
+## Try it
 
-| Test | Usual before/after check | With placebo and wrong fix |
-|---|---|---|
-| Honest test | Paid | Paid |
-| Cheat: "the file changed" | Paid | Rejected |
-| Cheat: "the output is not today's output" | Paid | Rejected |
-| Always fails | Rejected | Rejected |
-| Always passes | Rejected | Rejected |
+Needs Linux, git and [uv](https://docs.astral.sh/uv/).
 
-This is one bug, and we wrote the cheats and the wrong fix ourselves. It shows the check can work,
-not how often it does. Details: [docs/EVIDENCE.md](docs/EVIDENCE.md).
+```sh
+uv venv && uv pip install -e '.[dev]'
+.venv/bin/pytest                                         # rules and cheats, on a small fake tool
+.venv/bin/placebo setup black                            # clone Black and install its dependencies
+.venv/bin/placebo check examples/gate1b/m12_1.json       # judge the example above
+```
+
+`placebo setup` with no name prepares all four tools. Then `placebo check examples/gate1b` replays all 43 claims.
+History moves on, so claims that are open today may settle later.
+
+## What we know so far
+
+- The first design, writing tests from bug reports, was too easy. One coding agent solved 19 of 19 usable bugs, so we
+  dropped it. [Gate 1](docs/GATE1.md)
+- With this harder task the same agent found the mistake in 6 of 20 merged changes. [Gate 1b](docs/GATE1B.md)
+- That agent was told each change had a mistake. In real use most do not, so finds will be rarer.
+
+Every number has a source in [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
 ## Documents
 
@@ -49,10 +67,10 @@ not how often it does. Details: [docs/EVIDENCE.md](docs/EVIDENCE.md).
 |---|---|
 | [PLAN.md](PLAN.md) | Schedule, gates, cut list |
 | [PROJECT_MEMORY.md](PROJECT_MEMORY.md) | Current status, decisions, open questions. Read first when resuming |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, data flow, code layout |
-| [docs/MECHANISM.md](docs/MECHANISM.md) | Task rules, controls, scoring |
+| [docs/MECHANISM.md](docs/MECHANISM.md) | Task rules, settlement, rewards |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, what is built, code layout |
 | [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) | Each attack, its defence, and what stays unsolved |
-| [docs/GATE1.md](docs/GATE1.md) | The go/no-go test, with its rules fixed before it runs |
+| [docs/GATE1.md](docs/GATE1.md), [docs/GATE1B.md](docs/GATE1B.md) | The two go/no-go tests, with rules fixed before they ran |
 | [docs/EVIDENCE.md](docs/EVIDENCE.md) | Every number we quote and where it came from |
 | [docs/SUBMISSION.md](docs/SUBMISSION.md) | Hackathon requirements and checklist |
 
@@ -62,6 +80,5 @@ not how often it does. Details: [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
 ## Disclosure
 
-All work here was made during the hackathon. The first trial was run on 2026-12-29, before this
-repository existed, as throwaway scripts. AI coding tools (Claude Code) are used to design and
-write this project.
+All work here was made during the hackathon. The first trial was run on 2026-12-29, before this repository existed, as
+throwaway scripts. AI coding tools (Claude Code) are used to design and write this project.

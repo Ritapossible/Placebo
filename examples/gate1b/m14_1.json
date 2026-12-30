@@ -1,0 +1,9 @@
+{
+ "tool": "black",
+ "change": "be5bd84990751f5852e0c228e6887d95d7548c08",
+ "input": "x = aaaaaaaaaaaa.b ** -bbbbbbbbbbbb.c\n",
+ "settings": {
+  "line_length": 35
+ },
+ "expected": "x = (\n    aaaaaaaaaaaa.b**-bbbbbbbbbbbb.c\n)\n"
+}

@@ -1,0 +1,10 @@
+{
+ "tool": "black",
+ "change": "b7007ba8e96125a42237325920b0be0f30923382",
+ "input": "[x for x in (not a)]\n",
+ "settings": {
+  "preview": true,
+  "unstable": true
+ },
+ "expected": "[x for x in (not a)]\n"
+}

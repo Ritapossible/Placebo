@@ -1,0 +1,26 @@
+[project]
+name = "placebo-subnet"
+version = "0.1.0"
+description = "Find what a just-merged change got wrong, before the maintainers do."
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+placebo = "placebo.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["placebo", "placebo.checker"]
+
+[tool.setuptools.package-data]
+placebo = ["tools/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,12 @@
+{
+ "tool": "sqlglot",
+ "change": "79716c77ffb007c09482ee2ddcf08b8ccf4c127f",
+ "input": "SELECT VARIANCE(x) OVER (PARTITION BY y) FROM t",
+ "settings": {
+  "read": "oracle",
+  "write": "postgres"
+ },
+ "expected": [
+  "SELECT CASE WHEN COUNT(x) OVER (PARTITION BY y) = 1 THEN 0 ELSE VAR_SAMP(x) OVER (PARTITION BY y) END FROM t"
+ ]
+}

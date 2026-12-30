@@ -1,0 +1,10 @@
+{
+ "tool": "black",
+ "change": "fd990f08f2acb75dbb41e8ffcf3f8de627b987c1",
+ "input": "foo(a,)[0](  # c\n)\n",
+ "settings": {
+  "preview": true,
+  "unstable": true
+ },
+ "expected": "foo(\n    a,\n)[\n    0\n]()  # c\n"
+}

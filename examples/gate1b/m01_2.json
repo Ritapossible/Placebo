@@ -1,0 +1,12 @@
+{
+ "tool": "sqlglot",
+ "change": "a0baa2200b77617ece1b7de94b5333a250287861",
+ "input": "SELECT i FROM UNNEST([10, 20]) WITH OFFSET AS i",
+ "settings": {
+  "read": "bigquery",
+  "write": "duckdb"
+ },
+ "expected": [
+  "SELECT i FROM (SELECT ordinality - 1 FROM UNNEST([10, 20]) WITH ORDINALITY) AS _t0(i)"
+ ]
+}

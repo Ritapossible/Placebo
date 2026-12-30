@@ -1,0 +1,9 @@
+{
+ "tool": "sqlfluff",
+ "change": "fbc0eacfddb3239a8805f7fa73f602b90327081c",
+ "input": "CREATE DATABASE a CONNECTION LIMIT = -1\n",
+ "settings": {
+  "dialect": "postgres"
+ },
+ "expected": "parses"
+}

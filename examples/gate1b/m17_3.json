@@ -1,0 +1,11 @@
+{
+ "tool": "pylint",
+ "change": "8402d01e758f133a84ec446661be579d96793ac9",
+ "input": "import sys\n\n\ndef f():\n    x = (sys.exit() for _ in range(3))\n    return x\n",
+ "settings": {
+  "enable": [
+   "unreachable"
+  ]
+ },
+ "expected": []
+}

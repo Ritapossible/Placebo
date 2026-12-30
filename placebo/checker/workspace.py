@@ -1,0 +1,59 @@
+"""Clones, environments and unpacked versions of each tool, under one folder."""
+import io
+import os
+import shutil
+import subprocess
+import tarfile
+import tempfile
+from pathlib import Path
+
+from .tools import TOOLS
+
+REQUIREMENTS = Path(__file__).parent.parent / "tools"
+
+
+class Workspace:
+    def __init__(self, root=None):
+        self.root = Path(root or os.environ.get("PLACEBO_HOME") or Path.home() / ".cache" / "placebo")
+
+    def repo(self, tool):
+        return self.root / "repos" / tool
+
+    def python(self, tool):
+        return self.root / "env" / tool / "bin" / "python"
+
+    def git(self, tool, *args):
+        r = subprocess.run(["git", "-C", str(self.repo(tool)), *args], capture_output=True, text=True, errors="replace")
+        if r.returncode:
+            raise RuntimeError(f"git {args[0]} failed for {tool}: {r.stderr.strip()[:300]}")
+        return r.stdout.strip()
+
+    def setup(self, tool, since):
+        """Clone the tool, or fetch new commits, and install its dependencies."""
+        t = TOOLS[tool]
+        if self.repo(tool).exists():
+            self.git(tool, "fetch", "--quiet", "origin")
+        else:
+            self.repo(tool).parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["git", "clone", "--quiet", "--no-checkout", f"--shallow-since={since}", t.repo, str(self.repo(tool))], check=True)
+        if not self.python(tool).exists():
+            env = self.root / "env" / tool
+            subprocess.run(["uv", "venv", "--quiet", "--python", "3.13", str(env)], check=True)
+            subprocess.run(["uv", "pip", "install", "--quiet", "--python", str(self.python(tool)), "-r", str(REQUIREMENTS / f"{tool}.txt")], check=True)
+
+    def tree(self, tool, commit):
+        """The tool's files at one commit, without any git data. Returns the folder for the import path."""
+        where = self.root / "trees" / f"{tool}-{commit}"
+        if not where.exists():
+            where.parent.mkdir(parents=True, exist_ok=True)
+            r = subprocess.run(["git", "-C", str(self.repo(tool)), "archive", commit, "--", TOOLS[tool].package], capture_output=True)
+            if r.returncode:
+                raise RuntimeError(f"cannot unpack {tool} at {commit}: {r.stderr.decode()[:300]}")
+            tmp = Path(tempfile.mkdtemp(dir=where.parent))
+            with tarfile.open(fileobj=io.BytesIO(r.stdout)) as tar:
+                tar.extractall(tmp, filter="data")
+            try:
+                tmp.rename(where)
+            except OSError:  # another worker unpacked it first
+                shutil.rmtree(tmp)
+        return where / TOOLS[tool].source

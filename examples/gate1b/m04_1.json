@@ -1,0 +1,12 @@
+{
+ "tool": "sqlglot",
+ "change": "8709510f9a097d937e3058b82ededfe703625801",
+ "input": "SELECT DATEDIFF(WEEK, a, b)",
+ "settings": {
+  "read": "snowflake",
+  "write": "postgres"
+ },
+ "expected": [
+  "SELECT CAST(EXTRACT(days FROM (DATE_TRUNC('WEEK', CAST(b AS TIMESTAMP)) - DATE_TRUNC('WEEK', CAST(a AS TIMESTAMP)))) / 7 AS BIGINT)"
+ ]
+}

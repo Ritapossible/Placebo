@@ -1,0 +1,12 @@
+{
+ "tool": "sqlglot",
+ "change": "70a5027e8637e28225577260e2f532da9c9821f2",
+ "input": "SELECT STRING_AGG(x, ',') FILTER(WHERE a > 1) FROM t",
+ "settings": {
+  "read": "postgres",
+  "write": "doris"
+ },
+ "expected": [
+  "SELECT GROUP_CONCAT(IF(a > 1, x, NULL), ',') FROM t"
+ ]
+}

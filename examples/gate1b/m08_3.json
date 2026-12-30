@@ -1,0 +1,12 @@
+{
+ "tool": "sqlglot",
+ "change": "eef45a566c8cf764dff6a20ca7068e3cdab33b08",
+ "input": "SELECT ARRAY_AGG(x ORDER BY y) FROM t",
+ "settings": {
+  "read": "postgres",
+  "write": "doris"
+ },
+ "expected": [
+  "SELECT NULLIF(ARRAY_AGG(x ORDER BY y NULLS LAST), ARRAY()) FROM t"
+ ]
+}

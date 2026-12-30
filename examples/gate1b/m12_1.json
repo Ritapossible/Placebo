@@ -1,0 +1,7 @@
+{
+ "tool": "black",
+ "change": "45f05c97caf3b0a8ea4bf13197edf25e75d42fbb",
+ "input": "try:\n    a  # fmt: skip\nexcept E: a; b  # fmt: skip\n",
+ "settings": {},
+ "expected": "try:\n    a  # fmt: skip\nexcept E: a; b  # fmt: skip\n"
+}

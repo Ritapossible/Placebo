@@ -1,0 +1,12 @@
+{
+ "tool": "sqlglot",
+ "change": "79716c77ffb007c09482ee2ddcf08b8ccf4c127f",
+ "input": "SELECT STDDEV(x) FROM t",
+ "settings": {
+  "read": "oracle",
+  "write": "postgres"
+ },
+ "expected": [
+  "SELECT CASE WHEN COUNT(x) = 1 THEN 0 ELSE STDDEV(x) END FROM t"
+ ]
+}

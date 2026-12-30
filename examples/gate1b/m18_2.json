@@ -1,0 +1,7 @@
+{
+ "tool": "black",
+ "change": "ddce02661901aad3b4ec309bfb9ed82b86a4626f",
+ "input": "x = (a  # c\n    .b) == c\n",
+ "settings": {},
+ "expected": "x = a.b == c  # c\n"
+}

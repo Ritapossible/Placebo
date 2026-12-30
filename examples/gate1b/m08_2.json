@@ -1,0 +1,12 @@
+{
+ "tool": "sqlglot",
+ "change": "eef45a566c8cf764dff6a20ca7068e3cdab33b08",
+ "input": "SELECT ARRAY_AGG(x) FILTER(WHERE x > 1) FROM t",
+ "settings": {
+  "read": "postgres",
+  "write": "doris"
+ },
+ "expected": [
+  "SELECT NULLIF(COLLECT_LIST(IF(x > 1, x, NULL)), ARRAY()) FROM t"
+ ]
+}

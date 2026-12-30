@@ -1,0 +1,12 @@
+{
+ "tool": "sqlglot",
+ "change": "79716c77ffb007c09482ee2ddcf08b8ccf4c127f",
+ "input": "SELECT VAR_SAMP(x) FROM t",
+ "settings": {
+  "read": "oracle",
+  "write": "tsql"
+ },
+ "expected": [
+  "SELECT VAR(x) FROM t"
+ ]
+}

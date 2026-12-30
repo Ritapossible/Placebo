@@ -1,0 +1,7 @@
+{
+ "tool": "black",
+ "change": "c61c1db94a712346dd7029d297f3fccfb9fa4dd9",
+ "input": "class A(\n    B  # fmt: skip\n    # c\n):\n    pass\n",
+ "settings": {},
+ "expected": "class A(\n    B  # fmt: skip\n    # c\n):\n    pass\n"
+}

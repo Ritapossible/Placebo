@@ -1,0 +1,14 @@
+{
+ "tool": "pylint",
+ "change": "28c2a43aa464bb7001061fec15eebc71ee6d8733",
+ "input": "def f(xs):\n    found = False\n    for x in xs:\n        if x == found:\n            found = True\n    return found\n",
+ "settings": {
+  "enable": [
+   "consider-using-any-or-all"
+  ],
+  "plugins": [
+   "pylint.extensions.for_any_all"
+  ]
+ },
+ "expected": []
+}

@@ -1,0 +1,9 @@
+{
+ "tool": "sqlfluff",
+ "change": "e6f74de9d139ea5385afe4d89af7d8ac75b4bba4",
+ "input": "SELECT DATEADD()\n",
+ "settings": {
+  "dialect": "ansi"
+ },
+ "expected": "parses"
+}

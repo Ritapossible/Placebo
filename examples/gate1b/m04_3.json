@@ -1,0 +1,12 @@
+{
+ "tool": "sqlglot",
+ "change": "8709510f9a097d937e3058b82ededfe703625801",
+ "input": "SELECT DATE_DIFF('month', a, b)",
+ "settings": {
+  "read": "duckdb",
+  "write": "postgres"
+ },
+ "expected": [
+  "SELECT CAST(EXTRACT(year FROM AGE(DATE_TRUNC('MONTH', CAST(b AS TIMESTAMP)), DATE_TRUNC('MONTH', CAST(a AS TIMESTAMP)))) * 12 + EXTRACT(month FROM AGE(DATE_TRUNC('MONTH', CAST(b AS TIMESTAMP)), DATE_TRUNC('MONTH', CAST(a AS TIMESTAMP)))) AS BIGINT)"
+ ]
+}

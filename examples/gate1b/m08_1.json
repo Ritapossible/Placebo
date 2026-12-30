@@ -1,0 +1,12 @@
+{
+ "tool": "sqlglot",
+ "change": "eef45a566c8cf764dff6a20ca7068e3cdab33b08",
+ "input": "SELECT ARRAY_AGG(x IGNORE NULLS) FROM t",
+ "settings": {
+  "read": "bigquery",
+  "write": "doris"
+ },
+ "expected": [
+  "SELECT COLLECT_LIST(x) FROM t"
+ ]
+}
