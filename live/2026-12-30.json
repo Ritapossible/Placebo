@@ -1,0 +1,142 @@
+{
+ "note": "Seals only. See live/README.md.",
+ "log_head": "94c2ad7275fa553f1d369e6e2cf2324a660a5de7abe4e329b889cf6010676b5d",
+ "seals": [
+  {
+   "task": "black:195f1a6289bfbf8bd98bbe07fd48eb189d5786d9",
+   "hotkey": "house-solver",
+   "seal": "0832a1e25fd202518be24bccfa132ba073ffe1bcde47eafb73bba0085ae5e619",
+   "time": 1798667475,
+   "head": "eeb25e67c2b293608835fd8145b3cfdd728ab019",
+   "max_pr": 6063
+  },
+  {
+   "task": "black:195f1a6289bfbf8bd98bbe07fd48eb189d5786d9",
+   "hotkey": "house-solver",
+   "seal": "cf81519bbe06a55d6397b25d4ada262222a778d96a03dfefc40ba903a497da7b",
+   "time": 1798667475,
+   "head": "eeb25e67c2b293608835fd8145b3cfdd728ab019",
+   "max_pr": 6063
+  },
+  {
+   "task": "black:195f1a6289bfbf8bd98bbe07fd48eb189d5786d9",
+   "hotkey": "house-solver",
+   "seal": "7a38bbad9e95e3755b533a91f2d1710fc1b2fa79509d7f7c1341f4780aed8d2f",
+   "time": 1798667476,
+   "head": "eeb25e67c2b293608835fd8145b3cfdd728ab019",
+   "max_pr": 6063
+  },
+  {
+   "task": "black:6e59e1d6ffb3ef0d3fe5bb1d9c635e80be0f5741",
+   "hotkey": "house-solver",
+   "seal": "c62dc91ad9d6c0c7dd571a41d259b65c61386d3868e817bcc1b8bf9df9a09023",
+   "time": 1798667476,
+   "head": "eeb25e67c2b293608835fd8145b3cfdd728ab019",
+   "max_pr": 6063
+  },
+  {
+   "task": "black:6e59e1d6ffb3ef0d3fe5bb1d9c635e80be0f5741",
+   "hotkey": "house-solver",
+   "seal": "cfc3c443cc04c0264ce6a063dee186452b4bdbfbacfd24f3bf2b36b51fee016b",
+   "time": 1798667476,
+   "head": "eeb25e67c2b293608835fd8145b3cfdd728ab019",
+   "max_pr": 6063
+  },
+  {
+   "task": "pylint:f46e4f8415a213a96f142bf7ffafdda14cbebc60",
+   "hotkey": "house-solver",
+   "seal": "7d7cfdf8cc4ca962cbe35578fec80701affaedc89bb122143ca2ad35077b0ea6",
+   "time": 1798667476,
+   "head": "f46e4f8415a213a96f142bf7ffafdda14cbebc60",
+   "max_pr": 12304
+  },
+  {
+   "task": "pylint:f46e4f8415a213a96f142bf7ffafdda14cbebc60",
+   "hotkey": "house-solver",
+   "seal": "d6114d0a0412d2301894bb8fe5319a1b681020f19380e5f8b67f570c8ec337b9",
+   "time": 1798667476,
+   "head": "f46e4f8415a213a96f142bf7ffafdda14cbebc60",
+   "max_pr": 12304
+  },
+  {
+   "task": "pylint:f46e4f8415a213a96f142bf7ffafdda14cbebc60",
+   "hotkey": "house-solver",
+   "seal": "ebc68c71e91de2147db931d6c174a757b565205987345fbbe93eeb1b05405ceb",
+   "time": 1798667476,
+   "head": "f46e4f8415a213a96f142bf7ffafdda14cbebc60",
+   "max_pr": 12304
+  },
+  {
+   "task": "sqlfluff:3380ef8393f00da7a71257035aab5342dc54868a",
+   "hotkey": "house-solver",
+   "seal": "c02238367e69e5e102b113cb5eedf7573e7b91089377c2125bdd73c3ad85e81b",
+   "time": 1798667476,
+   "head": "7b241eedda5430fd1d1895fb248af6711ccd5b5a",
+   "max_pr": 9856
+  },
+  {
+   "task": "sqlfluff:3380ef8393f00da7a71257035aab5342dc54868a",
+   "hotkey": "house-solver",
+   "seal": "8442eb3f4b98b8f59eea9335d17e1c5510d646159d4b49799326c080f1a5d631",
+   "time": 1798667476,
+   "head": "7b241eedda5430fd1d1895fb248af6711ccd5b5a",
+   "max_pr": 9856
+  },
+  {
+   "task": "sqlfluff:286968f342cda0e3d3ef2a3d6130bb38b237d409",
+   "hotkey": "house-solver",
+   "seal": "400e7a79173fa9c7e5703262dab76c784c44abbdaf2bbf4bfea286b5e720e4a4",
+   "time": 1798667476,
+   "head": "7b241eedda5430fd1d1895fb248af6711ccd5b5a",
+   "max_pr": 9856
+  },
+  {
+   "task": "sqlfluff:286968f342cda0e3d3ef2a3d6130bb38b237d409",
+   "hotkey": "house-solver",
+   "seal": "328ef1f13ab2663a34fae76d3de722ccd645744c45c62507962d208bfea9efa6",
+   "time": 1798667476,
+   "head": "7b241eedda5430fd1d1895fb248af6711ccd5b5a",
+   "max_pr": 9856
+  },
+  {
+   "task": "sqlfluff:9cc3cb8d457e44522b2deb4e180fb988c5fad16c",
+   "hotkey": "house-solver",
+   "seal": "4c0b7e3910312eb791151da0f79946078afde37819603b8f79ff0e0c8bcab7b7",
+   "time": 1798667476,
+   "head": "7b241eedda5430fd1d1895fb248af6711ccd5b5a",
+   "max_pr": 9856
+  },
+  {
+   "task": "sqlfluff:9cc3cb8d457e44522b2deb4e180fb988c5fad16c",
+   "hotkey": "house-solver",
+   "seal": "c2e1334b2de7f82cf58db1d252896499eca4774e8492633949bbedf1bebdaabb",
+   "time": 1798667476,
+   "head": "7b241eedda5430fd1d1895fb248af6711ccd5b5a",
+   "max_pr": 9856
+  },
+  {
+   "task": "sqlfluff:9cc3cb8d457e44522b2deb4e180fb988c5fad16c",
+   "hotkey": "house-solver",
+   "seal": "a106f21ba647c2d579595566e47a2a0a49cf629c92b5db9582eea76a4c355b21",
+   "time": 1798667476,
+   "head": "7b241eedda5430fd1d1895fb248af6711ccd5b5a",
+   "max_pr": 9856
+  },
+  {
+   "task": "sqlfluff:9cc486e8d411560f2b565819b5c6f34819a7ff71",
+   "hotkey": "house-solver",
+   "seal": "556d2ca21c70ddb18cc19cfd95b3fed796cb4666e1252dd19a2d05a0a00cb012",
+   "time": 1798667476,
+   "head": "7b241eedda5430fd1d1895fb248af6711ccd5b5a",
+   "max_pr": 9856
+  },
+  {
+   "task": "sqlfluff:9cc486e8d411560f2b565819b5c6f34819a7ff71",
+   "hotkey": "house-solver",
+   "seal": "4d8f32ce5e0b9a4fa0484667054b87bd6f467b0bae3f5069293ec4bf83dbdb64",
+   "time": 1798667477,
+   "head": "7b241eedda5430fd1d1895fb248af6711ccd5b5a",
+   "max_pr": 9856
+  }
+ ]
+}
