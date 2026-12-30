@@ -1,0 +1,334 @@
+{
+ "seed": 20261230,
+ "frame_size": 532,
+ "bugs": [
+  {
+   "id": "b01",
+   "order": 0,
+   "repo": "pandas-dev/pandas",
+   "issue": 72510,
+   "title": "BUG: bool(DataFrame) error message suggests a.item(), which DataFrame lacks",
+   "pull_request": 72522,
+   "before": "10b6d953cad36b5238a1561ee75c6d4e48cbc910",
+   "after": "cce72e58277ce5f4a4215a66e711578adac69c7d"
+  },
+  {
+   "id": "b02",
+   "order": 1,
+   "repo": "sympy/sympy",
+   "issue": 24480,
+   "title": "args_cnc() is incorrect on unevaluated Mul with non-commutative factors in front",
+   "pull_request": 31682,
+   "before": "172f5bfd1589ce5c136f13471aca3ea8e9b418b6",
+   "after": "ec031db45b83b55e43830884259ce16d8e9e092b"
+  },
+  {
+   "id": "b03",
+   "order": 5,
+   "repo": "pandas-dev/pandas",
+   "issue": 72442,
+   "title": "BUG: NumpyExtensionArray incorrectly claims that it can hold NAs",
+   "pull_request": 72987,
+   "before": "4d82a3e5243929db449ddbc474d40d098e6ab235",
+   "after": "b9a4974b4e59cf098f0396cd0a2aab90e46b94f7"
+  },
+  {
+   "id": "b04",
+   "order": 8,
+   "repo": "pytest-dev/pytest",
+   "issue": 4389,
+   "title": "stdout capturing breaks sys.stdout.encoding",
+   "pull_request": 15059,
+   "before": "430211f048985d5c8a09288b47066046703fc062",
+   "after": "a320d0b195683c90a69a17f7b18e332825a77e51"
+  },
+  {
+   "id": "b05",
+   "order": 10,
+   "repo": "sympy/sympy",
+   "issue": 31492,
+   "title": "SMT-LIB type inference depends on constraint order and can generate ill-typed code",
+   "pull_request": 31495,
+   "before": "456fe9de999350533f9cdff6a4c925d38b66fd5d",
+   "after": "3711631beb011e382ea1029252f406628f13ec7c"
+  },
+  {
+   "id": "b06",
+   "order": 13,
+   "repo": "psf/black",
+   "issue": 5784,
+   "title": "Black crashes with a raw traceback on malformed pyproject.toml instead of a clean error",
+   "pull_request": 5785,
+   "before": "a374625b351b789de1c691d29d562949d0856db6",
+   "after": "22002c6b1879898ec0bb8f910d7e7f53925cba0c"
+  },
+  {
+   "id": "b07",
+   "order": 16,
+   "repo": "pytest-dev/pytest",
+   "issue": 14800,
+   "title": "Internal `AssertionError` on stale `_finalizers` when a `pytest_fixture_setup` hookimpl raises during setup of a parametrized argument",
+   "pull_request": 15275,
+   "before": "5ba7cac55fd7eb32836efd74b0083d83d50b7272",
+   "after": "083dabb1e5bd283e70a1fa1ed46cb44aecb95e61"
+  },
+  {
+   "id": "b08",
+   "order": 18,
+   "repo": "sqlfluff/sqlfluff",
+   "issue": 8970,
+   "title": "Config paths treat brackets in the project directory as glob patterns",
+   "pull_request": 9525,
+   "before": "50f43a0d571ad4b2b7edd9089f702aff20ac58dd",
+   "after": "972316da1c9ec86ec769a51388614155515a9a5e"
+  },
+  {
+   "id": "b09",
+   "order": 20,
+   "repo": "sqlfluff/sqlfluff",
+   "issue": 9479,
+   "title": "Postgres: Comma-separated list of schema names on `ALTER DATABASE … SET schema_path TO …` fails with a parsing error",
+   "pull_request": 9490,
+   "before": "4d24d5421964985974e625d58b28c4bfa39780b2",
+   "after": "bba82c1379e7974d670c43c92a2d707c207f32e7"
+  },
+  {
+   "id": "b10",
+   "order": 22,
+   "repo": "sympy/sympy",
+   "issue": 31657,
+   "title": "Triangle.inradius, incircle and exradii return negative values for clockwise vertex order",
+   "pull_request": 31672,
+   "before": "1bfc2cb88f502d2f9544d38ec4a609a36ff7ba5e",
+   "after": "b806757d7add7336e0b57b8fbfc6a0a792f3c55a"
+  },
+  {
+   "id": "b11",
+   "order": 23,
+   "repo": "pytest-dev/pytest",
+   "issue": 15471,
+   "title": "pytester.popen() silently ignores an explicit env=",
+   "pull_request": 15474,
+   "before": "f79d2749669abdb531bee8c696a430bdf42ddde8",
+   "after": "f0755bcb5acb31a7f74ce5bffc35a00952ae1dcb"
+  },
+  {
+   "id": "b12",
+   "order": 24,
+   "repo": "networkx/networkx",
+   "issue": 5239,
+   "title": "minimum_cut returns correct value, valid partition, but different from what it claims to return",
+   "pull_request": 9074,
+   "before": "f07485f5a25e3909b75edc88ccdd75a85277e023",
+   "after": "c53aed5e4a7c574112b957a0eb6b49d98cddb3dd"
+  },
+  {
+   "id": "b13",
+   "order": 25,
+   "repo": "networkx/networkx",
+   "issue": 7054,
+   "title": "Using arrows in draw_networkx_edges removes legend labels.",
+   "pull_request": 8951,
+   "before": "6a990dc9505a1c2aa30fe3ffaa9051084e297ad4",
+   "after": "a9e038d3cb2b8563df4de509c003b711de867a66"
+  },
+  {
+   "id": "b14",
+   "order": 27,
+   "repo": "pydata/xarray",
+   "issue": 8752,
+   "title": "Smarter Dataset quantile method?",
+   "pull_request": 12046,
+   "before": "b86386fa9f3730f0edbc0425b63c0052cee2a701",
+   "after": "49c2395af75783c2dbd2951b406e3b47c9380d8d"
+  },
+  {
+   "id": "b15",
+   "order": 28,
+   "repo": "tobymao/sqlglot",
+   "issue": 9515,
+   "title": "trino -> postgres: day_of_week renders as DAYOFWEEK_ISO, a function Postgres doesn't have",
+   "pull_request": 9522,
+   "before": "08ce44316105f0c67ea542493ed1299bea052e52",
+   "after": "c3d7a39a7cc009688b087440d0a4169bc19d111e"
+  },
+  {
+   "id": "b16",
+   "order": 29,
+   "repo": "psf/black",
+   "issue": 2048,
+   "title": "PermissionError when file is located on a network-drive (windows)",
+   "pull_request": 5886,
+   "before": "de22cc89cfaa134e7ff5f5a6b1a8e3e9ab3f4ecc",
+   "after": "ff64d296623ab4a57bb623149bdd95d6709d95c6"
+  },
+  {
+   "id": "b17",
+   "order": 32,
+   "repo": "pydantic/pydantic",
+   "issue": 14592,
+   "title": "mypy plugin: order of inherited fields depends on mypy's cache, so subclasses' importers are re-checked needlessly",
+   "pull_request": 14594,
+   "before": "f6c9c752e228a46675882139efc57ccfa3583c62",
+   "after": "9fe63088128f3d75313d530a25f2755a6591e79f"
+  },
+  {
+   "id": "b18",
+   "order": 33,
+   "repo": "tobymao/sqlglot",
+   "issue": 9680,
+   "title": "Snowflake: OBJECT_CONSTRUCT_KEEP_NULL fails to parse a condition as a value (IS NOT NULL, =)",
+   "pull_request": 9686,
+   "before": "fdcff8fa4227a8ed6c4fd8316b266be7704873dd",
+   "after": "3bd9a80224112233e860cca881e0ee0a396c1e00"
+  },
+  {
+   "id": "b19",
+   "order": 38,
+   "repo": "pylint-dev/pylint",
+   "issue": 9662,
+   "title": "False positive: possibly-used-before-assignment doesn't understand and-ed contions",
+   "pull_request": 11919,
+   "before": "fd566618cfc2c5e6bd40aaf0372ac0f40f15a587",
+   "after": "df7657a9f339a15d560d9b5bf800f4f283c0865f"
+  },
+  {
+   "id": "b20",
+   "order": 40,
+   "repo": "psf/black",
+   "issue": 5905,
+   "title": "Raw string merge from #5515 oscillates between two layouts under `--unstable`",
+   "pull_request": 5922,
+   "before": "e8ab37d4ef7f86ceaec3cf45717a80772a3b8a18",
+   "after": "040bb82b57caf168767f1e3885c220803da328cd"
+  }
+ ],
+ "dropped": [
+  {
+   "order": 2,
+   "repo": "pydata/xarray",
+   "issue": 10418,
+   "reason": "no merged closing PR on default branch"
+  },
+  {
+   "order": 3,
+   "repo": "pylint-dev/pylint",
+   "issue": 11904,
+   "reason": "same author"
+  },
+  {
+   "order": 4,
+   "repo": "pandas-dev/pandas",
+   "issue": 73067,
+   "reason": "no merged closing PR on default branch"
+  },
+  {
+   "order": 6,
+   "repo": "pandas-dev/pandas",
+   "issue": 55140,
+   "reason": "same author"
+  },
+  {
+   "order": 7,
+   "repo": "pandas-dev/pandas",
+   "issue": 71843,
+   "reason": "same author"
+  },
+  {
+   "order": 9,
+   "repo": "sqlfluff/sqlfluff",
+   "issue": 9678,
+   "reason": "dependency release notice, not a bug"
+  },
+  {
+   "order": 11,
+   "repo": "psf/black",
+   "issue": 3626,
+   "reason": "no merged closing PR on default branch"
+  },
+  {
+   "order": 12,
+   "repo": "pandas-dev/pandas",
+   "issue": 62154,
+   "reason": "no merged closing PR on default branch"
+  },
+  {
+   "order": 14,
+   "repo": "psf/black",
+   "issue": 5947,
+   "reason": "no Python product change"
+  },
+  {
+   "order": 15,
+   "repo": "pytest-dev/pytest",
+   "issue": 15624,
+   "reason": "same author"
+  },
+  {
+   "order": 17,
+   "repo": "pytest-dev/pytest",
+   "issue": 11411,
+   "reason": "no Python product change"
+  },
+  {
+   "order": 19,
+   "repo": "pandas-dev/pandas",
+   "issue": 70151,
+   "reason": "no test change"
+  },
+  {
+   "order": 21,
+   "repo": "networkx/networkx",
+   "issue": 9121,
+   "reason": "same author"
+  },
+  {
+   "order": 26,
+   "repo": "pandas-dev/pandas",
+   "issue": 63433,
+   "reason": "performance request"
+  },
+  {
+   "order": 30,
+   "repo": "sympy/sympy",
+   "issue": 31653,
+   "reason": "no test change"
+  },
+  {
+   "order": 31,
+   "repo": "sympy/sympy",
+   "issue": 27971,
+   "reason": "repository already has three"
+  },
+  {
+   "order": 34,
+   "repo": "pandas-dev/pandas",
+   "issue": 72579,
+   "reason": "no test change"
+  },
+  {
+   "order": 35,
+   "repo": "pandas-dev/pandas",
+   "issue": 57837,
+   "reason": "no Python product change"
+  },
+  {
+   "order": 36,
+   "repo": "tobymao/sqlglot",
+   "issue": 9604,
+   "reason": "no test change"
+  },
+  {
+   "order": 37,
+   "repo": "sympy/sympy",
+   "issue": 5315,
+   "reason": "no test change"
+  },
+  {
+   "order": 39,
+   "repo": "pandas-dev/pandas",
+   "issue": 72492,
+   "reason": "no test change"
+  }
+ ]
+}

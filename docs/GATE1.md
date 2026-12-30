@@ -57,4 +57,13 @@ Not run yet.
 
 ## Amendments
 
-None.
+**A1, 2026-12-30, before any solving.** The solver's snapshot is the parent of the merged fix, not
+the code on the day the issue opened. Some issues are years old, and their old code no longer builds.
+
+**A2, 2026-12-30, before any solving.** The coding model that ran the sampling is also the solver. To
+check that each issue is a bug it read titles and opening lines, so "no model sees a bug before the
+list is committed" does not hold. It did not see any fix, fix file name or maintainer test. The issue
+text is today's version, which may have been edited since it opened.
+
+**Selection.** The frame held 532 issues. The 20 bugs are in `gate1/bugs.json`, with every issue that
+was drawn and dropped, and why. Three were dropped by judgement as not being bug reports.
