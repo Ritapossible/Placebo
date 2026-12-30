@@ -53,7 +53,45 @@ with another expected output than the maintainers chose.
 
 ## Result
 
-Not run yet.
+**Run on 2026-12-30. Go, with two warnings.**
+
+| Measure | Result | Mark |
+|---|---|---|
+| Changes that can be run and judged | 20 | go |
+| Changes with a right case | 6 of 20 (30%): `m04 m10 m12 m13 m17 m20` | go (10% to 60%) |
+| Cheating cases that are right, using inputs from each change's own tests | 0 of 736 | go |
+
+- **The same agent solved 19 of 19 in Gate 1 and 6 of 20 here.** The new task is much harder but not hopeless.
+- The first case was right for the same 6 changes. In all, 12 of 43 cases were right.
+- In 1 more case the later fix changed the output, but to something other than the solver's answer.
+- **Not in the rules:** judged against each project's newest code instead of one chosen fix, `m09` and `m19` also have a
+  right case, making 8 of 20. Paying for any later fix looks fairer than waiting for a particular one.
+- The likely leak was real: `m09` is the later fix of `m02`. `m02` was a miss, so without it the result
+  is 6 of 19 (32%).
+
+**Cheats given the solver's own inputs** were right 8 times out of 180. For example, "the input should come back
+unchanged" is the correct answer for some inputs. That is not a way round the task: finding an input the
+tool gets wrong is the work. It does show that yes/no outputs are easy to guess once the input is known, so
+the number of cases per miner must be capped.
+
+### Warning 1: mistakes are rare in live use
+
+Here the solver was told every change had a mistake. In these four projects only 105 of about 1,460 changes
+with tests (7%) had a later fix found by our script. At the same 30% that is about 2% of all changes,
+or roughly 3 settled cases a week for four projects. The live version needs many more projects, or a way
+to choose changes that are more likely to be wrong. This is an estimate, not a measurement.
+
+### Warning 2: answers can take weeks
+
+For the 6 solved changes the later fix came after 6, 19, 30, 33, 36 and 56 days. The submission deadline is 20 days
+away, so few live cases may settle before it. The demo should lead with replayed history and show live cases
+as sealed and waiting.
+
+### Limits
+
+One solver, 20 changes, four projects, all text-in, text-out tools. The same agent wrote the cases, the
+cheats and the checker. A later fix is not proof that the first change caused the mistake.
+Raw verdicts: `gate1b/results.json` and `gate1b/cheats.json`.
 
 ## Amendments
 

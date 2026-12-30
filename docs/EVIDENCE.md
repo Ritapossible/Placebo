@@ -12,6 +12,8 @@ Every number used in public has a row here.
 | E6 | Best published results found: 52.5% (SWT-bench Lite) and 63.0% (TDD-Bench Verified) | [arXiv 2508.06365](https://arxiv.org/html/2508.06365v2) | Newer models may do better; not checked independently |
 | E7 | One coding agent wrote a test that passes the usual before/after check for 19 of 19 usable bugs | [Gate 1](GATE1.md) | One solver; detailed issue reports |
 | E8 | Our wrong-fix check paid 6 of 19 "not today's output" tests and refused 4 of 19 honest ones | [Gate 1](GATE1.md) | Controls were built automatically, up to 6 per bug |
+| E9 | With no bug report, the same agent found the mistake in 6 of 20 merged changes | [Gate 1b](GATE1B.md) | It was told each change had one; four projects |
+| E10 | 150 later bug fixes edited lines added by a recent change, in 14 projects over about 11 weeks | [Gate 1b](GATE1B.md) | Counted by script; includes some that are not real mistakes |
 
 ## First trial (E1, E2)
 

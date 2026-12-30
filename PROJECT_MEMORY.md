@@ -5,8 +5,10 @@ This repository is public: no secrets, personal details or private messages here
 
 ## Now
 
-- **Phase:** Gate 1 finished on 2026-12-30. Result: **stop**. See `docs/GATE1.md`.
-- **Next step:** owner decides whether to change the idea or replace it. Do not start the subnet before that.
+- **Phase:** Gate 1 said **stop** for the first design (`docs/GATE1.md`). Gate 1b said **go, with two warnings** for a
+  harder task (`docs/GATE1B.md`): find what a just-merged change got wrong, with no bug report.
+- **Next step:** rewrite `docs/MECHANISM.md`, `docs/ARCHITECTURE.md`, `docs/THREAT_MODEL.md` and `PLAN.md` for the new task. They still describe
+  the old one. Then build the checker.
 - **Blocked on others:** testnet TAO; organisers' answer on checkpoint rules.
 
 ## Decisions
@@ -22,6 +24,8 @@ This repository is public: no secrets, personal details or private messages here
 | D7 | 2026-12-30 | No language model in the scoring path | Judges and miners can re-run every score |
 | D8 | 2026-12-30 | MIT licence | Chosen by the repository owner; the rules require open source |
 | D9 | 2026-12-30 | Do not build Placebo as designed | Gate 1: one model call solved 19 of 19 usable bugs, and the wrong-fix check paid 6 cheats and refused 4 honest tests |
+| D10 | 2026-12-30 | Keep Placebo, change the task: a miner submits an input and exact expected output that a just-merged change gets wrong | Owner's choice to keep it; same agent fell from 19 of 19 to 6 of 20 |
+| D11 | 2026-12-30 | Submissions are data, not code; text-in, text-out tools only. Replaces D3 | "Not today's output" cannot be written as data |
 
 Changing a decision: add a new row that names the one it replaces. Do not edit old rows.
 

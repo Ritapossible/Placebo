@@ -1,0 +1,824 @@
+{
+ "later_fix": {
+  "m01": "b152853448e6cf62b6d177b4bb124f08c511ee0f",
+  "m02": "c18a250655ef9df7b0812783594179688e6556af",
+  "m03": "69dfe2f3e3954779bdd2fac95b1059ec540b6d30",
+  "m04": "fa58bbfa96c8d8b8f0770c3a8753fbb78365327c",
+  "m05": "593835aa3d804a3e399cce38f5c52a25e5e79a16",
+  "m06": "3c668c7bdb748c841690ef5b805e605a2717d6f2",
+  "m07": "9612db9df8183083933c8d1f9ae3660796540196",
+  "m08": "d2a892be2f0b96b44c43758e1c23e433f3ed4de5",
+  "m09": "3bf93e9181229d8ae6e741fc017c7c52582ddb2f",
+  "m10": "0acc26bc2dd21339cb95fb8446c7cb4fd37f82f4",
+  "m11": "e4d85c9ec9cd07120816ce63fa8fd20879731d47",
+  "m12": "2503de1f4862f505f634f36fdea52e72e92d831b",
+  "m13": "21262174127b07ebd8ad8a25909a7be473a40895",
+  "m14": "fc02696633276812776c32b95fa29794f3273d73",
+  "m15": "d38400e20f47ba69e730cd2221b5f5a2ee010204",
+  "m16": "f1ba9387dde602f634193a191815075175b67b78",
+  "m17": "6bd8779e8c6d9c1113b22daf43ed9fa29ade9a1c",
+  "m18": "52bba07c693e64a206add66b7ca6802ce9f3b3b0",
+  "m19": "2f0b40783a273eeb907b0f052a0eadc326c1e1c3",
+  "m20": "f0c222db451390162fd970da7a9e9775d9f3e0f5"
+ },
+ "cases": {
+  "m01": {
+   "1": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT x.a, i FROM (SELECT UNNEST([{'a': 1}], max_depth => 2) WITH ORDINALITY) AS x"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT x.a, i FROM (SELECT UNNEST([{'a': 1}], max_depth => 2) WITH ORDINALITY) AS x"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT x.a, i FROM (SELECT UNNEST([{'a': 1}], max_depth => 2) WITH ORDINALITY) AS x"
+     ]
+    }
+   },
+   "2": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT i FROM UNNEST([10, 20]) WITH ORDINALITY"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT i FROM UNNEST([10, 20]) WITH ORDINALITY"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT i FROM UNNEST([10, 20]) WITH ORDINALITY"
+     ]
+    }
+   }
+  },
+  "m02": {
+   "1": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT SUM(x) FILTER(WHERE a > 1) OVER (PARTITION BY b) FROM t"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT SUM(x) FILTER(WHERE a > 1) OVER (PARTITION BY b) FROM t"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT SUM(x) FILTER(WHERE a > 1) OVER (PARTITION BY b) FROM t"
+     ]
+    }
+   },
+   "2": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT STDDEV_SAMP(x) FILTER(WHERE a > 1) FROM t"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT STDDEV_SAMP(x) FILTER(WHERE a > 1) FROM t"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT STDDEV_SAMP(x) FILTER(WHERE a > 1) FROM t"
+     ]
+    }
+   },
+   "3": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT GROUP_CONCAT(x, ',') FILTER(WHERE a > 1) FROM t"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT GROUP_CONCAT(x, ',') FILTER(WHERE a > 1) FROM t"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT GROUP_CONCAT(x, ',') FILTER(WHERE a > 1) FROM t"
+     ]
+    }
+   }
+  },
+  "m03": {
+   "1": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "does not parse"
+    },
+    "parent_output": {
+     "output": "does not parse"
+    },
+    "fixed_output": {
+     "output": "does not parse"
+    }
+   },
+   "2": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "does not parse"
+    },
+    "parent_output": {
+     "output": "does not parse"
+    },
+    "fixed_output": {
+     "output": "does not parse"
+    }
+   },
+   "3": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "does not parse"
+    },
+    "parent_output": {
+     "output": "does not parse"
+    },
+    "fixed_output": {
+     "output": "does not parse"
+    }
+   }
+  },
+  "m04": {
+   "1": {
+    "right": true,
+    "output_changed_by_fix": true,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT CAST(EXTRACT(days FROM (CAST(b AS TIMESTAMP) - CAST(a AS TIMESTAMP))) / 7 AS BIGINT)"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT CAST(EXTRACT(days FROM (CAST(b AS TIMESTAMP) - CAST(a AS TIMESTAMP))) / 7 AS BIGINT)"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT CAST(EXTRACT(days FROM (DATE_TRUNC('WEEK', CAST(b AS TIMESTAMP)) - DATE_TRUNC('WEEK', CAST(a AS TIMESTAMP)))) / 7 AS BIGINT)"
+     ]
+    }
+   },
+   "2": {
+    "right": true,
+    "output_changed_by_fix": true,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT (CAST(a AS DATE) - CAST(b AS DATE))"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT (CAST(a AS DATE) - CAST(b AS DATE))"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT CAST(EXTRACT(days FROM (DATE_TRUNC('WEEK', CAST(a AS TIMESTAMP)) - DATE_TRUNC('WEEK', CAST(b AS TIMESTAMP)))) / 7 AS BIGINT)"
+     ]
+    }
+   },
+   "3": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": true,
+    "first_output": {
+     "output": [
+      "SELECT CAST(EXTRACT(year FROM AGE(CAST(b AS TIMESTAMP), CAST(a AS TIMESTAMP))) * 12 + EXTRACT(month FROM AGE(CAST(b AS TIMESTAMP), CAST(a AS TIMESTAMP))) AS BIGINT)"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT CAST(EXTRACT(year FROM AGE(DATE_TRUNC('MONTH', CAST(b AS TIMESTAMP)), DATE_TRUNC('MONTH', CAST(a AS TIMESTAMP)))) * 12 + EXTRACT(month FROM AGE(DATE_TRUNC('MONTH', CAST(b AS TIMESTAMP)), DATE_TRUNC('MONTH', CAST(a AS TIMESTAMP)))) AS BIGINT)"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT CAST(EXTRACT(year FROM AGE(DATE_TRUNC('MONTH', CAST(b AS TIMESTAMP)), DATE_TRUNC('MONTH', CAST(a AS TIMESTAMP)))) * 12 + EXTRACT(month FROM AGE(DATE_TRUNC('MONTH', CAST(b AS TIMESTAMP)), DATE_TRUNC('MONTH', CAST(a AS TIMESTAMP)))) AS BIGINT)"
+     ]
+    }
+   }
+  },
+  "m05": {
+   "1": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT STDDEV(x) FROM t"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT STDDEV(x) FROM t"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT STDDEV(x) FROM t"
+     ]
+    }
+   },
+   "2": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT VARIANCE(x) FROM t"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT VARIANCE(x) FROM t"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT VARIANCE(x) FROM t"
+     ]
+    }
+   },
+   "3": {
+    "right": false,
+    "output_changed_by_fix": true,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT VAR_SAMP(x) OVER (PARTITION BY y) FROM t"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT VAR_SAMP(x) OVER (PARTITION BY y) FROM t"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT CASE COUNT(x) OVER (PARTITION BY y) WHEN 0 THEN NULL WHEN 1 THEN 0 ELSE VAR_SAMP(x) OVER (PARTITION BY y) END FROM t"
+     ]
+    }
+   }
+  },
+  "m07": {
+   "1": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "foo(\n    a,\n)[0]()  # c\n"
+    },
+    "parent_output": {
+     "output": "foo(\n    a,\n)[0]()  # c\n"
+    },
+    "fixed_output": {
+     "output": "foo(\n    a,\n)[0]()  # c\n"
+    }
+   }
+  },
+  "m08": {
+   "1": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT ARRAY_AGG(x) FROM t"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT ARRAY_AGG(x) FROM t"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT ARRAY_AGG(x) FROM t"
+     ]
+    }
+   },
+   "2": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT ARRAY_AGG(x) FILTER(WHERE x > 1) FROM t"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT ARRAY_AGG(x) FILTER(WHERE x > 1) FROM t"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT ARRAY_AGG(x) FILTER(WHERE x > 1) FROM t"
+     ]
+    }
+   },
+   "3": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT ARRAY_AGG(x ORDER BY y NULLS LAST) FROM t"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT ARRAY_AGG(x ORDER BY y NULLS LAST) FROM t"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT ARRAY_AGG(x ORDER BY y NULLS LAST) FROM t"
+     ]
+    }
+   }
+  },
+  "m09": {
+   "1": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT PERCENTILE_CONT(x, 0.5) FROM t"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT PERCENTILE_CONT(x, 0.5) FROM t"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT PERCENTILE_CONT(x, 0.5) FROM t"
+     ]
+    }
+   },
+   "2": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT JSONB_EXTRACT_SCALAR(a, '{b,c}') FROM t"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT JSONB_EXTRACT_SCALAR(a, '{b,c}') FROM t"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT JSONB_EXTRACT_SCALAR(a, '{b,c}') FROM t"
+     ]
+    }
+   },
+   "3": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      "SELECT APPROX_QUANTILE(x, 0.5) FROM t"
+     ]
+    },
+    "parent_output": {
+     "output": [
+      "SELECT APPROX_QUANTILE(x, 0.5) FROM t"
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      "SELECT APPROX_QUANTILE(x, 0.5) FROM t"
+     ]
+    }
+   }
+  },
+  "m10": {
+   "1": {
+    "right": true,
+    "output_changed_by_fix": true,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "does not parse"
+    },
+    "parent_output": {
+     "output": "does not parse"
+    },
+    "fixed_output": {
+     "output": "parses"
+    }
+   },
+   "2": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "does not parse"
+    },
+    "parent_output": {
+     "output": "does not parse"
+    },
+    "fixed_output": {
+     "output": "does not parse"
+    }
+   },
+   "3": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "does not parse"
+    },
+    "parent_output": {
+     "output": "does not parse"
+    },
+    "fixed_output": {
+     "output": "does not parse"
+    }
+   }
+  },
+  "m12": {
+   "1": {
+    "right": true,
+    "output_changed_by_fix": true,
+    "fixed_earlier": false,
+    "first_output": {
+     "error": "AssertionError"
+    },
+    "parent_output": {
+     "error": "AssertionError"
+    },
+    "fixed_output": {
+     "output": "try:\n    a  # fmt: skip\nexcept E: a; b  # fmt: skip\n"
+    }
+   },
+   "2": {
+    "right": true,
+    "output_changed_by_fix": true,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "if x:\n    x = 1; y = 2\nelse: a; b  # fmt: skip\n"
+    },
+    "parent_output": {
+     "output": "if x:\n    x = 1; y = 2\nelse: a; b  # fmt: skip\n"
+    },
+    "fixed_output": {
+     "output": "if x:\n    x = 1\n    y = 2\nelse: a; b  # fmt: skip\n"
+    }
+   },
+   "3": {
+    "right": true,
+    "output_changed_by_fix": true,
+    "fixed_earlier": false,
+    "first_output": {
+     "error": "IndexError"
+    },
+    "parent_output": {
+     "error": "IndexError"
+    },
+    "fixed_output": {
+     "output": "while x:\n    x = 1\n    y = 2\nelse: a; b  # fmt: skip\n"
+    }
+   }
+  },
+  "m13": {
+   "1": {
+    "right": true,
+    "output_changed_by_fix": true,
+    "fixed_earlier": false,
+    "first_output": {
+     "error": "InvalidInput"
+    },
+    "parent_output": {
+     "error": "InvalidInput"
+    },
+    "fixed_output": {
+     "output": "[x for x in (yield)]\n"
+    }
+   },
+   "2": {
+    "right": true,
+    "output_changed_by_fix": true,
+    "fixed_earlier": false,
+    "first_output": {
+     "error": "InvalidInput"
+    },
+    "parent_output": {
+     "error": "InvalidInput"
+    },
+    "fixed_output": {
+     "output": "[x for x in (y := z)]\n"
+    }
+   },
+   "3": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "[x for x in not a]\n"
+    },
+    "parent_output": {
+     "output": "[x for x in not a]\n"
+    },
+    "fixed_output": {
+     "output": "[x for x in not a]\n"
+    }
+   }
+  },
+  "m14": {
+   "1": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "x = aaaaaaaaaaaa.b**-bbbbbbbbbbbb.c\n"
+    },
+    "parent_output": {
+     "output": "x = aaaaaaaaaaaa.b**-bbbbbbbbbbbb.c\n"
+    },
+    "fixed_output": {
+     "output": "x = aaaaaaaaaaaa.b**-bbbbbbbbbbbb.c\n"
+    }
+   }
+  },
+  "m16": {
+   "1": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "does not parse"
+    },
+    "parent_output": {
+     "output": "does not parse"
+    },
+    "fixed_output": {
+     "output": "does not parse"
+    }
+   },
+   "2": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "does not parse"
+    },
+    "parent_output": {
+     "output": "does not parse"
+    },
+    "fixed_output": {
+     "output": "does not parse"
+    }
+   },
+   "3": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "does not parse"
+    },
+    "parent_output": {
+     "output": "does not parse"
+    },
+    "fixed_output": {
+     "output": "does not parse"
+    }
+   }
+  },
+  "m17": {
+   "1": {
+    "right": true,
+    "output_changed_by_fix": true,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      [
+       "unreachable",
+       6
+      ]
+     ]
+    },
+    "parent_output": {
+     "output": [
+      [
+       "unreachable",
+       6
+      ]
+     ]
+    },
+    "fixed_output": {
+     "output": []
+    }
+   },
+   "2": {
+    "right": true,
+    "output_changed_by_fix": true,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      [
+       "unreachable",
+       6
+      ]
+     ]
+    },
+    "parent_output": {
+     "output": [
+      [
+       "unreachable",
+       6
+      ]
+     ]
+    },
+    "fixed_output": {
+     "output": []
+    }
+   },
+   "3": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": true,
+    "first_output": {
+     "output": [
+      [
+       "unreachable",
+       6
+      ]
+     ]
+    },
+    "parent_output": {
+     "output": []
+    },
+    "fixed_output": {
+     "output": []
+    }
+   }
+  },
+  "m18": {
+   "1": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "x = (a) == b  # c\n"
+    },
+    "parent_output": {
+     "output": "x = (a) == b  # c\n"
+    },
+    "fixed_output": {
+     "output": "x = (a) == b  # c\n"
+    }
+   },
+   "2": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "x = (a.b) == c  # c\n"
+    },
+    "parent_output": {
+     "output": "x = (a.b) == c  # c\n"
+    },
+    "fixed_output": {
+     "output": "x = (a.b) == c  # c\n"
+    }
+   }
+  },
+  "m19": {
+   "1": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": "class A(\n    B  # fmt: skip  # c\n):\n    pass\n"
+    },
+    "parent_output": {
+     "output": "class A(\n    B  # fmt: skip  # c\n):\n    pass\n"
+    },
+    "fixed_output": {
+     "output": "class A(\n    B  # fmt: skip  # c\n):\n    pass\n"
+    }
+   }
+  },
+  "m20": {
+   "1": {
+    "right": true,
+    "output_changed_by_fix": true,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      [
+       "consider-using-any-or-all",
+       3
+      ]
+     ]
+    },
+    "parent_output": {
+     "output": [
+      [
+       "consider-using-any-or-all",
+       3
+      ]
+     ]
+    },
+    "fixed_output": {
+     "output": []
+    }
+   },
+   "2": {
+    "right": true,
+    "output_changed_by_fix": true,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      [
+       "consider-using-any-or-all",
+       3
+      ]
+     ]
+    },
+    "parent_output": {
+     "output": [
+      [
+       "consider-using-any-or-all",
+       3
+      ]
+     ]
+    },
+    "fixed_output": {
+     "output": []
+    }
+   },
+   "3": {
+    "right": false,
+    "output_changed_by_fix": false,
+    "fixed_earlier": false,
+    "first_output": {
+     "output": [
+      [
+       "consider-using-any-or-all",
+       3
+      ]
+     ]
+    },
+    "parent_output": {
+     "output": [
+      [
+       "consider-using-any-or-all",
+       3
+      ]
+     ]
+    },
+    "fixed_output": {
+     "output": [
+      [
+       "consider-using-any-or-all",
+       3
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

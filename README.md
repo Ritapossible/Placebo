@@ -6,9 +6,10 @@ Placebo is a Bittensor subnet design where miners turn fresh bug reports into fa
 sealed before any public fix exists. The answer key is the fix the project's own maintainers
 merge later.
 
-> **Status (2026-12-30): stopped at the first test.** There is no subnet, validator or miner.
-> [Gate 1](docs/GATE1.md), a go/no-go test on 20 real bugs, came back "stop": one coding agent solved
-> all 19 usable bugs at the first attempt, and the scoring paid some cheats. The design is being reconsidered.
+> **Status (2026-12-30): changing the task.** There is no subnet, validator or miner yet.
+> [Gate 1](docs/GATE1.md) showed that the design described below is too easy: one coding agent solved all 19
+> usable bugs. [Gate 1b](docs/GATE1B.md) tested a harder task, finding what a just-merged change got wrong
+> with no bug report, and the same agent managed 6 of 20. The rest of this page still describes the old design.
 
 Built for the 2026 Bittensor Global Hackathon, Track 1: Build a Subnet.
 

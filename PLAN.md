@@ -25,7 +25,7 @@ After submission, keep the validator and miners running at least until winners a
 ## Gates
 
 - **Gate 1, Dec 31.** Pass marks are in `docs/GATE1.md`. If it fails, we stop or change the idea.
-  **Result, Dec 30: stop.** The dates above are on hold.
+  **Result, Dec 30: stop.** Gate 1b, same day: go for a harder task. The dates above need redoing.
 - **Gate 2, Jan 6.** If cheating miners still earn on the local chain, fix that before testnet.
 - **Gate 3, Jan 12.** If no live task has settled, narrow to the two or three busiest repos and say
   so plainly in the submission.

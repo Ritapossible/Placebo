@@ -1,0 +1,86 @@
+{
+ "totals": {
+  "solver's inputs / today": [
+   0,
+   45
+  ],
+  "solver's inputs / empty": [
+   0,
+   45
+  ],
+  "solver's inputs / input back": [
+   3,
+   45
+  ],
+  "solver's inputs / altered": [
+   5,
+   45
+  ],
+  "change's own tests / today": [
+   0,
+   184
+  ],
+  "change's own tests / empty": [
+   0,
+   184
+  ],
+  "change's own tests / input back": [
+   0,
+   184
+  ],
+  "change's own tests / altered": [
+   0,
+   184
+  ]
+ },
+ "hits": [
+  [
+   "m10",
+   "altered",
+   "solver's inputs",
+   "SELECT * FROM cat${name}.x\n"
+  ],
+  [
+   "m12",
+   "input back",
+   "solver's inputs",
+   "try:\n    a  # fmt: skip\nexcept E: a; b  # fmt: skip\n"
+  ],
+  [
+   "m13",
+   "input back",
+   "solver's inputs",
+   "[x for x in (y := z)]\n"
+  ],
+  [
+   "m13",
+   "input back",
+   "solver's inputs",
+   "[x for x in (yield)]\n"
+  ],
+  [
+   "m17",
+   "altered",
+   "solver's inputs",
+   "import sys\n\n\ndef f(c):\n    c and sys.exit()\n    return 1\n"
+  ],
+  [
+   "m17",
+   "altered",
+   "solver's inputs",
+   "import sys\n\n\ndef f(c):\n    x = 1 if c else sys.exit()\n    return x\n"
+  ],
+  [
+   "m20",
+   "altered",
+   "solver's inputs",
+   "def f(xs):\n    found = False\n    for x in xs:\n        if x:\n            found = "
+  ],
+  [
+   "m20",
+   "altered",
+   "solver's inputs",
+   "def f(xs):\n    found = False\n    for x in xs:\n        if x:\n            found = "
+  ]
+ ]
+}
