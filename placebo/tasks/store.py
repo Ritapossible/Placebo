@@ -25,13 +25,23 @@ CREATE TABLE IF NOT EXISTS tools (tool TEXT PRIMARY KEY, head TEXT, max_pr INTEG
 CREATE TABLE IF NOT EXISTS tasks (id TEXT PRIMARY KEY, tool TEXT, change TEXT, title TEXT, opened INTEGER, closes INTEGER, reveal_by INTEGER);
 CREATE TABLE IF NOT EXISTS seals (id INTEGER PRIMARY KEY, task TEXT, hotkey TEXT, seal TEXT, time INTEGER, head TEXT, max_pr INTEGER,
   status TEXT, checked TEXT, verdict TEXT, UNIQUE (task, hotkey, seal));
+CREATE TABLE IF NOT EXISTS seats (uid INTEGER PRIMARY KEY, hotkey TEXT, since INTEGER);
+CREATE TABLE IF NOT EXISTS swaps (id INTEGER PRIMARY KEY, old TEXT, new TEXT);
 CREATE TABLE IF NOT EXISTS claims (id INTEGER PRIMARY KEY, claim TEXT, salt TEXT);
 """
-BUILT = ("tools", "tasks", "seals")  # rebuilt from the log; `claims` is private and checked against the seals
+BUILT = ("tools", "tasks", "seals", "seats", "swaps")  # rebuilt from the log; `claims` is private and checked against the seals
 
 
 class Refused(ValueError):
     """The request breaks a rule. Nothing was stored."""
+
+
+class Already(Refused):
+    """This was done before. Harmless when a miner asks again because it missed the first answer."""
+
+    def __init__(self, text, status):
+        super().__init__(text)
+        self.status = status
 
 
 class Store:
@@ -94,6 +104,11 @@ class Store:
             run("UPDATE seals SET checked=? WHERE id=?", (b["checked"], b["id"]))
         elif kind == "close":
             run("UPDATE seals SET status=?, verdict=? WHERE id=?", (b["status"], json.dumps(b["verdict"], sort_keys=True), b["id"]))
+        elif kind == "seat":
+            had = self.one("SELECT * FROM seats WHERE uid=?", b["uid"])
+            if had and had["since"] == b["since"]:  # the same registration under a new name
+                run("INSERT INTO swaps VALUES (?,?,?)", (seq, had["hotkey"], b["hotkey"]))
+            run("INSERT OR REPLACE INTO seats VALUES (?,?,?)", (b["uid"], b["hotkey"], b["since"]))
         else:
             raise ValueError(f"unknown log entry: {kind}")
 
@@ -116,6 +131,15 @@ class Store:
             if waiting or (head, max_pr) != (old["head"], old["max_pr"]):
                 self._record("poll", tool=tool, head=head, max_pr=max_pr, started=int(started))
 
+    def seats(self, seats):
+        """Note who sits where: [(uid, hotkey, block of registration)]. A miner can swap to a new hotkey for almost nothing,
+        and its record must follow."""
+        with self._change():
+            had = {(r["uid"], r["hotkey"], r["since"]) for r in self.rows("SELECT * FROM seats")}
+            for uid, hotkey, since in seats:
+                if (uid, hotkey, since) not in had:
+                    self._record("seat", uid=uid, hotkey=hotkey, since=since)
+
     def seal(self, task, hotkey, seal):
         """Store a sealed claim. The caller must already have checked the hotkey's signature."""
         if not isinstance(hotkey, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", hotkey):
@@ -130,7 +154,7 @@ class Store:
                 raise Refused("the window for sealing has closed")
             mine = self.rows("SELECT seal FROM seals WHERE task=? AND hotkey=?", task, hotkey)
             if {"seal": seal} in mine:
-                raise Refused("this seal is already stored")
+                raise Already("this seal is already stored", "sealed")
             if len(mine) >= SEALS_PER_TASK:
                 raise Refused(f"at most {SEALS_PER_TASK} claims per change")
             return self._record("seal", task=task, hotkey=hotkey, seal=seal)
@@ -147,7 +171,7 @@ class Store:
             if not t or not s:
                 raise Refused("this does not match any seal from this hotkey")
             if s["status"] != "sealed":
-                raise Refused("already revealed or closed")
+                raise Already("already revealed or closed", s["status"])
             if self.now() < t["closes"]:
                 raise Refused("too early: others can still seal")
             if self.now() >= t["reveal_by"]:
@@ -196,9 +220,13 @@ class Store:
             self._record("close", id=seal_id, status=status, verdict=verdict)
 
     def for_scoring(self):
-        """Every seal with what the scorer needs."""
+        """Every seal with what the scorer needs. Claims made before a hotkey was swapped count for the new one."""
         closed = {json.loads(r["body"])["id"]: r["time"] for r in self.rows("SELECT time, body FROM log WHERE kind='close'")}
         out = self.rows("SELECT seals.id, hotkey, seals.time AS sealed, status, verdict, tool FROM seals JOIN tasks ON tasks.id=task ORDER BY seals.id")
+        for swap in self.rows("SELECT * FROM swaps ORDER BY id"):
+            for r in out:
+                if r["id"] < swap["id"] and r["hotkey"] == swap["old"]:
+                    r["hotkey"] = swap["new"]
         return [{"hotkey": r["hotkey"], "sealed": r["sealed"], "status": r["status"], "tool": r["tool"],
                  "fix": json.loads(r["verdict"] or "{}").get("fix"), "closed": closed.get(r["id"])} for r in out]
 

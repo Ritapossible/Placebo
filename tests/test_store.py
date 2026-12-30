@@ -142,3 +142,19 @@ def test_audit_finds_changed_history(store, sql):
     assert store.audit() == []
     store.db.execute(sql)
     assert store.audit()
+
+
+def test_a_swapped_hotkey_keeps_its_record():
+    s = Store(":memory:", lambda: 1_000_000)
+    task = s.open_task("black", "a" * 40, "t")
+    s.seats([(0, "owner", 1), (1, "old", 7), (2, "gone", 8)])
+    s.seal(task, "old", "1" * 64)
+    s.seal(task, "gone", "2" * 64)
+    before = s.log_head()
+    s.seats([(0, "owner", 1), (1, "old", 7), (2, "gone", 8)])
+    assert s.log_head() == before  # nothing new, nothing logged
+    s.seats([(0, "owner", 1), (1, "new", 7), (2, "stranger", 9)])  # a swap, and a seat taken over by someone else
+    s.seal(task, "old", "3" * 64)  # the old name was registered again later
+    s.seats([(0, "owner", 1), (1, "newer", 7), (2, "stranger", 9)])
+    assert [c["hotkey"] for c in s.for_scoring()] == ["newer", "gone", "old"]
+    assert s.audit() == []

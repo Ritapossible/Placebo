@@ -1,0 +1,12 @@
+TAO to register this many new hotkeys, evenly over the day
+half-life in blocks      3 a day, 60 days   64 a day, 1 day   64 a day, 60 days
+360 (default)            0.09               0.05              248,158
+7200 (our choice)        0.09               1,253.37          374,786
+
+What guessers who replace every hotkey daily earn, compared to one honest miner
+change                          64 a day   3 a day
+as assumed                      8.9%       0.4%
+guesses right 1%                24.7%      0.8%
+guesses right 2%                56.8%      2.5%
+honest finds 15%                73.1%      2.8%
+3% of changes get a fix         45.8%      1.1%

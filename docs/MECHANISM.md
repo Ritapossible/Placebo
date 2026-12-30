@@ -1,7 +1,7 @@
 # Mechanism
 
-Steps 1 and 3 to 6 are built and run locally: see `placebo/tasks/` and `placebo/checker/`. Rewards are built too. Sending
-tasks to miners, checking their signatures and publishing are design. Numbers marked *(provisional)* will be
+Steps 1 and 3 to 6 are built and run locally: see `placebo/tasks/` and `placebo/checker/`. Rewards, sending
+tasks to miners and checking their signatures are built too, and run on a local chain. Publishing rounds is design. Numbers marked *(provisional)* will be
 set by simulation before Gate 2.
 
 ## One round
@@ -69,10 +69,14 @@ Built in `placebo/scoring/`, and tested in [a simulation](SIMULATION.md) whose p
   a handicap that every hotkey starts with, so throwing away a bad record does not help much.
 - **Recent work counts more.** Pots and records lose half their value every 30 days.
 - **Unearned pay is burned.** When there is too little good work, the rest goes to the subnet owner's slot to be burned, not to
-  miners. How to do this in SDK 11 still needs checking.
+  miners. Checked on a local chain. The chain burns the pay of every hotkey held by the owner's coldkey, so our own miners use another one.
+- **A record follows a swapped hotkey.** The chain lets a miner move to a new hotkey for 0.001 TAO. The validator notices, because the
+  seat and its registration block stay the same.
+- **Leaving the subnet stops the pay.** The share of a hotkey that is no longer registered is burned. Its finds still count if it
+  registers again before they fade.
 
-`known`, `unjudged` and `void` claims neither pay nor count as misses. Known weak spot: many throwaway hotkeys can still profit under
-some assumptions, so the chain's registration cost has to do part of the work.
+`known`, `unjudged` and `void` claims neither pay nor count as misses. Throwaway hotkeys
+can still profit under some assumptions, so our subnet makes registration prices fall slowly (`burn_half_life` = 7200 blocks).
 
 Weights use the chain's commit-reveal so other validators cannot copy fresh ones.
 

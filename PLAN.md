@@ -11,8 +11,8 @@ All dates below are UTC+8.
 | Dec 30–31 | **Checker** | Done Dec 30: one command judges a claim against a tool's real history |
 | Jan 1–2 | Watcher and store | Done Dec 30: new merges are found, seals and reveals are stored, fixes that were already public are refused |
 | Dec 30 on | Start real claims early | Started Dec 30 with 17 claims. Claims on fresh changes are sealed daily, because proof takes weeks |
-| Jan 3–4 | Scorer and simulation | Done Dec 30, with one open weakness (`docs/SIMULATION.md`). Reward numbers chosen; many-hotkey and guessing miners do not come out ahead |
-| Jan 5–6 | Validator and miner on a local chain | Honest miner earns, three cheating miners get zero weight |
+| Jan 3–4 | Scorer and simulation | Done Dec 30 (`docs/SIMULATION.md`). Reward numbers chosen; many-hotkey and guessing miners do not come out ahead |
+| Jan 5–6 | Validator and miner on a local chain | Done Dec 30: the honest miner earns, six cheating miners get nothing (`examples/local_chain.py`) |
 | Jan 7–8 | Testnet, and the container sandbox | Subnet ID live, first weights set, tools cannot read the validator's files |
 | Jan 9–12 | More projects, one outside miner | At least two more tools; one miner that is not ours |
 | Jan 13–14 | Attack it ourselves | Every row in the threat model has a test or an honest "not solved" |
@@ -27,7 +27,7 @@ After submission, keep the validator and miners running at least until winners a
 ## Gates
 
 - **Gate 1 and 1b, Dec 30.** Done. See `docs/GATE1.md` and `docs/GATE1B.md`.
-- **Gate 2, Jan 6.** If cheating miners still earn on the local chain, fix that before testnet.
+- **Gate 2, Jan 6.** Passed Dec 30, except hidden weights, which need testnet. The rule was: if cheating miners still earn on the local chain, fix that before testnet.
 - **Gate 3, Jan 12.** If no live claim has settled, the demo leads with replayed history and shows live claims as sealed
   and waiting. The submission says so plainly.
 

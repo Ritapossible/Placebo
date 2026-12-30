@@ -79,9 +79,32 @@ honest claims on 15% of changes 0.0%    2.5%    842.8%
 
 - **Guessing from hotkeys with a record does not pay** in any row (S2).
 - **Throwaway hotkeys can pay** (S3) if honest miners are weaker than we assume, mistakes are rarer, or guesses are luckier. The
-  formula alone does not stop this. Replacing 64 hotkeys every day must also be made slow or expensive by the chain's
-  registration limits and cost. We have not measured those yet.
+  formula alone does not stop this. See the next section.
 - **The better miner takes nearly everything** (S6): finding twice as much earns about nine times as much. That may discourage newcomers.
 - **A newcomer earns almost nothing at first.** One find and no misses gives about 1% of full pay.
+
+## Making throwaway hotkeys expensive
+
+Also added afterwards, without pass marks (`simulation/registration.py`). On the chain, each registration multiplies the price by
+1.26, and the price halves every `burn_half_life` blocks. The subnet owner sets that number. We checked both on a local chain.
+
+```
+TAO to register this many new hotkeys, evenly over the day
+half-life in blocks      3 a day, 60 days   64 a day, 1 day   64 a day, 60 days
+360 (default)            0.09               0.05              248,158
+7200 (our choice)        0.09               1,253.37          374,786
+
+What guessers who replace every hotkey daily earn, compared to one honest miner
+change                          64 a day   3 a day
+as assumed                      8.9%       0.4%
+guesses right 1%                24.7%      0.8%
+guesses right 2%                56.8%      2.5%
+honest finds 15%                73.1%      2.8%
+3% of changes get a fix         45.8%      1.1%
+```
+
+At the default setting, 64 new hotkeys cost almost nothing on the first day. With a half-life of one day (7200 blocks), about three registrations a day
+stay cheap, and an attacker who keeps to three earned at most 2.8% in the cases we tried. **Our subnet will use 7200.** The
+price of this is that honest newcomers share those three cheap places a day. Real TAO prices and pay are not in the model.
 
 The simulation shows how the rule behaves under these assumptions. It is not evidence about real miners.

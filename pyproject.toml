@@ -11,13 +11,14 @@ placebo = "placebo.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest"]
+chain = ["bittensor>=11.3.18,<12"]
 
 [build-system]
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["placebo", "placebo.checker", "placebo.tasks", "placebo.scoring"]
+packages = ["placebo", "placebo.checker", "placebo.tasks", "placebo.scoring", "placebo.network"]
 
 [tool.setuptools.package-data]
 placebo = ["tools/*.txt"]
