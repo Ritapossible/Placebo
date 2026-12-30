@@ -20,6 +20,7 @@ This repository is public: no secrets, personal details or private messages here
 | D5 | 2026-12-30 | Answers count only if sealed before the first public sign of a fix | A fix, and often its test, is public once its pull request opens |
 | D6 | 2026-12-30 | Old bugs are for testing only and never earn on-chain weight | Their fixes can be looked up |
 | D7 | 2026-12-30 | No language model in the scoring path | Judges and miners can re-run every score |
+| D8 | 2026-12-30 | MIT licence | Chosen by the repository owner; the rules require open source |
 
 Changing a decision: add a new row that names the one it replaces. Do not edit old rows.
 
@@ -32,7 +33,6 @@ Changing a decision: add a new row that names the one it replaces. Do not edit o
 | Q3 | How often does an honest test lose because maintainers chose different behaviour? | Gate 1, then live data |
 | Q4 | How do we split a reward when many miners send near-identical tests? | Simulation before Gate 2 |
 | Q5 | How do checkpoints affect prize eligibility? | Organisers |
-| Q6 | Which licence? MIT suggested; the rules require open source | Repository owner |
 | Q7 | Would anyone pay for this? | Talk to at least three possible users before the pitch |
 
 ## Facts worth not re-learning

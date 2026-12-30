@@ -54,6 +54,10 @@ not how often it does. Details: [docs/EVIDENCE.md](docs/EVIDENCE.md).
 | [docs/EVIDENCE.md](docs/EVIDENCE.md) | Every number we quote and where it came from |
 | [docs/SUBMISSION.md](docs/SUBMISSION.md) | Hackathon requirements and checklist |
 
+## Licence
+
+[MIT](LICENSE).
+
 ## Disclosure
 
 All work here was made during the hackathon. The first trial was run on 2026-12-29, before this
