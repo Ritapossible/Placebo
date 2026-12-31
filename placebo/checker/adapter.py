@@ -5,6 +5,7 @@ tool prints goes to stderr, so it cannot be mistaken for the result.
 """
 import json
 import os
+import resource
 import sys
 
 
@@ -63,6 +64,7 @@ if __name__ == "__main__":
     result = os.fdopen(os.dup(1), "w", encoding="utf-8")
     os.dup2(2, 1)
     job = json.loads(sys.stdin.buffer.read())
+    resource.setrlimit(resource.RLIMIT_NPROC, (1, 1))  # the memory limit is per process, so there may be only this one
     try:
         answer = {"output": {"sqlglot": sqlglot, "black": black, "sqlfluff": sqlfluff, "pylint": pylint}[job["tool"]](job["input"], job["settings"])}
     except Exception as e:

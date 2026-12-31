@@ -13,7 +13,7 @@ All dates below are UTC+8.
 | Dec 30 on | Start real claims early | Started Dec 30 with 17 claims. Claims on fresh changes are sealed daily, because proof takes weeks |
 | Jan 3–4 | Scorer and simulation | Done Dec 30 (`docs/SIMULATION.md`). Reward numbers chosen; many-hotkey and guessing miners do not come out ahead |
 | Jan 5–6 | Validator and miner on a local chain | Done Dec 30: the honest miner earns, six cheating miners get nothing (`examples/local_chain.py`) |
-| Jan 7–8 | Testnet, and the container sandbox | Subnet ID live, first weights set, tools cannot read the validator's files |
+| Jan 7–8 | Testnet, and the container sandbox | Subnet ID live, first weights set. Sandbox done Dec 31: tools cannot read the validator's files |
 | Jan 9–12 | More projects, one outside miner | At least two more tools; one miner that is not ours |
 | Jan 13–14 | Attack it ourselves | Every row in the threat model has a test or an honest "not solved" |
 | by Jan 15 | Checkpoint 3 post on X | Link sent through the organisers' form before 23:59 |

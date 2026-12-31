@@ -30,6 +30,16 @@ def transpile(text, read=None, write=None, **flags):
     if text == "network":
         try: socket.create_connection(("1.1.1.1", 53), 2); return ["ONLINE"]
         except OSError: return ["OFFLINE"]
+    if text.startswith("read "): return [open(text[5:]).read()]
+    if text.startswith("list "): return sorted(os.listdir(text[5:]))
+    if text.startswith("write "): open(text[6:], "w").write("x"); return ["written"]
+    if text == "where": return [__file__, os.getcwd(), sys.executable, str(os.getuid()), socket.gethostname()]
+    if text == "fork":
+        if os.fork() == 0: os._exit(0)
+        return ["forked"]
+    if text == "fill":
+        for i in range(9): open(f"f{i}", "wb").write(bytes(2 * 2**20))
+        return ["filled"]
     if text == "?": return [extra.QUESTION]
     return [BODY]
 '''

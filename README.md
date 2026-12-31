@@ -42,7 +42,8 @@ A miner cannot submit "anything but today's output", because there is nowhere to
 
 ## Try it
 
-Needs Linux, git and [uv](https://docs.astral.sh/uv/).
+Needs Linux, git, [uv](https://docs.astral.sh/uv/) and bubblewrap (`sudo apt install bubblewrap`). Work as an ordinary user, not root. If bubblewrap
+is refused on Ubuntu 24.04, the system blocks unprivileged user namespaces and must be told to allow them.
 
 ```sh
 uv venv && uv pip install -e '.[dev]'

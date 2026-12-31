@@ -1,6 +1,7 @@
 """Command line: set up tools, judge claims, watch projects, seal and reveal claims."""
 import argparse
 import json
+import os
 import sys
 import threading
 import time
@@ -150,6 +151,8 @@ def validate(a, ws, store):
     if not net.registered(net.hotkey):
         print(f"{net.hotkey} is not registered on subnet {a.netuid}", file=sys.stderr)
         return 1
+    if os.getuid() == 0:
+        print("warning: run this as an ordinary user. As root, a tool can start more processes and use more memory", file=sys.stderr)
     problems = store.audit()
     if problems:
         print("the stored history was changed:", *problems, sep="\n", file=sys.stderr)

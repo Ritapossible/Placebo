@@ -54,11 +54,13 @@ Claims are data, but the tools still parse text written by strangers.
 | Risk | Defence | Status |
 |---|---|---|
 | Settings that load and run code | Allowlist of settings for each tool; SQLFluff's Jinja templates are off, and settings written inside the SQL are refused | Tested: `test_settings_that_could_run_code_are_refused` |
-| Reaching the network | Separate network namespace; refuses to run without it | Tested: `test_no_network`, `test_refuses_to_run_without_isolation` |
-| Using up memory, time or disk | Hard limits, whole process tree killed | Memory and time tested. File size limit set, not tested |
+| Reaching the network | No network inside the sandbox; refuses to run without the sandbox | Tested: `test_no_network`, `test_refuses_to_run_without_isolation` |
+| Using up memory, time or disk | Hard limits, one process only, everything killed at the end | Tested: `test_memory_is_limited`, `test_slow_input_is_stopped`, `test_disk_is_limited`, `test_no_second_process`. Linux does not apply the one-process limit to root, so run as an ordinary user |
 | Faking the result by printing it | The result has its own channel | Tested: `test_printing_cannot_replace_the_result` |
 | Reading secrets from the environment | Empty environment | Tested: `test_secrets_in_the_environment_are_not_passed_on` |
-| **Reading files on the machine** | None yet. A container is planned | **Open.** Keep the coldkey off this machine. The validator's hotkey is on it, so a hostile tool version could read it until the container exists. The task store is readable too, though a tool has no network to send it anywhere |
+| Reading files on the machine, such as the hotkey or open claims | The tool gets an empty file system holding only itself, its dependencies and Python | Tested: `test_only_the_tool_and_python_are_visible` |
+| Changing its own files, or other versions, to affect later verdicts | Everything it sees is read-only, except a folder that is deleted after the run | Tested: `test_nothing_can_be_changed_or_left_behind` |
+| Breaking out through a bug in the Linux kernel | None. All runs share the machine's kernel | **Open.** Keep the machine updated, and the coldkey off it |
 
-Installing a tool's dependencies also runs other people's code. That is done by hand, for allowed tools only, with the tool version
-pinned. Indirect dependencies are not pinned yet.
+Dependencies are pinned by hash, direct and indirect, and only ready-made packages are accepted, so installing them runs none of their
+code. They do run later, inside the sandbox. We have not reviewed them.

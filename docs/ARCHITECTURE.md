@@ -1,7 +1,7 @@
 # Architecture
 
 **Built:** the checker, the merge watcher, the task store, the scorer, the validator and the miner client. They run
-on a local Bittensor chain. **Planned:** testnet, a container for the sandbox, published rounds.
+on a local Bittensor chain. **Planned:** testnet, published rounds.
 
 ```
  GitHub (read only)
@@ -31,7 +31,7 @@ on a local Bittensor chain. **Planned:** testnet, a container for the sandbox, p
 |---|---|---|
 | **Claim format** | Refuses anything outside the allowed fields and settings; makes seals | Built: `checker/claim.py` |
 | **Workspace** | Clones each tool, installs its dependencies, unpacks one commit at a time without git data | Built: `checker/workspace.py` |
-| **Sandbox** | Runs one claim on one version. No network, limits on time and memory | Built: `checker/sandbox.py`. Container still to do |
+| **Sandbox** | Runs one claim on one version, in its own empty file system built with [bubblewrap](https://github.com/containers/bubblewrap). No network, one process, limits on time, memory and disk | Built: `checker/sandbox.py` |
 | **Adapter** | Runs inside the tool's environment and returns its output | Built: `checker/adapter.py` |
 | **Verdict** | Finds the fix, checks the placebos, applies the settlement rules | Built: `checker/verdict.py` |
 | **Watcher** | Finds newly merged changes, notes what was public after each seal, settles open claims | Built: `tasks/watcher.py`. Uses git only, no API key |
@@ -56,7 +56,7 @@ on a local Bittensor chain. **Planned:** testnet, a container for the sandbox, p
 ## Finding the fix cheaply
 
 Running a claim on every later commit would be slow. The checker first tries the last version in the window. If that is still wrong, the claim is
-open after two versions. Otherwise it searches by halving. Each version runs twice, in fresh processes. Replaying 43 claims took 66 seconds on a
+open after two versions. Otherwise it searches by halving. Each version runs twice, in fresh processes. Replaying 43 claims took about a minute on a
 4-core machine, including unpacking the versions.
 
 ## Layout

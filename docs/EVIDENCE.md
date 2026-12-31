@@ -23,6 +23,7 @@ Every number used in public has a row here.
 | E17 | In simulation, guessers with 64 hotkeys earn 0.1% of an honest miner, or 8.9% if they replace every hotkey daily | [SIMULATION.md](SIMULATION.md) | Assumed inputs. The second number ranged from 2.5% to 73.1% when we changed one assumption at a time |
 | E18 | On a local Bittensor chain, the honest miner was paid and six cheating miners got nothing | `examples/local_chain.py`, run on 2026-12-30 with SDK 11.3.18 and chain image v607 | One validator, Black's history replayed, weights not hidden. A seventh miner with a correct claim, sealed later, also got nothing. An unregistered sender was refused. The honest share was 0.37%; the rest was burned |
 | E19 | 64 new hotkeys cost 0.05 TAO on the first day at the default setting, and about 1,250 TAO with a one-day half-life | [SIMULATION.md](SIMULATION.md) | Calculated from the chain's rule, starting at the lowest price |
+| E20 | The rebuilt sandbox gives the same verdict and fix as the old one on all 43 frozen claims | `placebo check examples/gate1b` as root and as an ordinary user, 2026-12-31 | Four tools, one machine. It shows the sandbox does not change results, not that it cannot be broken |
 
 ## First trial (E1, E2)
 

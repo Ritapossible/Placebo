@@ -53,7 +53,9 @@ class Workspace:
         if not self.python(tool).exists():
             env = self.root / "env" / tool
             subprocess.run(["uv", "venv", "--quiet", "--python", "3.13", str(env)], check=True)
-            subprocess.run(["uv", "pip", "install", "--quiet", "--python", str(self.python(tool)), "-r", str(REQUIREMENTS / f"{tool}.txt")], check=True)
+            # Every package is pinned by hash, and only ready-made ones are taken, so installing runs none of their code.
+            subprocess.run(["uv", "pip", "install", "--quiet", "--python", str(self.python(tool)), "--require-hashes", "--only-binary", ":all:",
+                            "-r", str(REQUIREMENTS / f"{tool}.txt")], check=True)
 
     def tree(self, tool, commit):
         """The tool's files at one commit, without any git data. Returns the folder for the import path."""

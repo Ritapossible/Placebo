@@ -7,9 +7,9 @@ This repository is public: no secrets, personal details or private messages here
 
 - **Phase:** checker, merge watcher, claim store, scorer, validator and miner client are built and run on a local chain. 17 real claims were sealed on 2026-12-30 (`live/`).
   No testnet subnet yet.
-- **Live claims:** reveal to our store between 2026-12-31 03:46 and 2027-01-01 03:45 UTC. The claims and salts are private; the owner
+- **Live claims:** all 17 were revealed to our store on 2026-12-31 and are open. The claims and salts are private; the owner
   holds the backup. Never commit them before they settle or expire.
-- **Next step:** testnet subnet, and a container for the sandbox. On testnet set `burn_half_life` to 7200 and check hidden weights.
+- **Next step:** testnet subnet. On testnet set `burn_half_life` to 7200 and check hidden weights.
 - **SDK notes:** the chain repository is now RaoFoundation/subtensor; use an image that matches the SDK. Owner settings are refused near each
   payout, so retry. Miners must not share the owner's coldkey, or their pay is burned.
 - **Blocked on others:** testnet TAO; organisers' answer on checkpoint rules.
@@ -41,6 +41,7 @@ This repository is public: no secrets, personal details or private messages here
 | D21 | 2026-12-30 | `burn_half_life` = 7200 blocks on our subnet | Makes throwaway hotkeys expensive. Newcomers share about three cheap places a day |
 | D22 | 2026-12-30 | A miner's record follows a hotkey swap | A swap costs 0.001 TAO and would wipe a bad record |
 | D23 | 2026-12-30 | Miners send to validators; validators announce their address on the chain | Miners need no open port |
+| D24 | 2026-12-31 | Bubblewrap instead of a Docker container for each run | Same separation for files, network and processes, needs no root service, and starts fast. Both share the kernel |
 
 Changing a decision: add a new row that names the one it replaces. Do not edit old rows.
 
@@ -76,3 +77,4 @@ Changing a decision: add a new row that names the one it replaces. Do not edit o
 - **2026-12-30:** Merge watcher and claim store built. A real Black story replays from merge to settlement (`examples/rewind.py`).
 - **2026-12-30:** First 17 live claims sealed. Scorer built; simulation passed narrowly.
 - **2026-12-30:** Validator and miner run on a local chain. Gate 2 passed, except hidden weights.
+- **2026-12-31:** Live claims revealed on time. Sandbox rebuilt: a tool sees only itself. Dependencies pinned by hash.
