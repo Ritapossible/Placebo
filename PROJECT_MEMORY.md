@@ -5,9 +5,9 @@ This repository is public: no secrets, personal details or private messages here
 
 ## Now
 
-- **Phase:** checker, merge watcher, claim store, scorer, validator and miner client are built and run on a local chain. 17 real claims were sealed on 2026-12-30 (`live/`).
+- **Phase:** checker, merge watcher, claim store, scorer, validator and miner client are built and run on a local chain. 20 real claims were sealed on 2026-12-30 and 31 (`live/`).
   No testnet subnet yet.
-- **Live claims:** all 17 were revealed to our store on 2026-12-31 and are open. The claims and salts are private; the owner
+- **Live claims:** the first 17 were revealed to our store on 2026-12-31 and are open. The 3 sealed on 2026-12-31 still have to be revealed. The claims and salts are private; the owner
   holds the backup. Never commit them before they settle or expire.
 - **Next step:** testnet subnet. On testnet set `burn_half_life` to 7200 and check hidden weights.
 - **SDK notes:** the chain repository is now RaoFoundation/subtensor; use an image that matches the SDK. Owner settings are refused near each

@@ -1,0 +1,30 @@
+{
+ "note": "Seals only. See live/README.md.",
+ "log_head": "dddc133febc5c2dad7f096400a15d36b1e71134c237e7b065fd2fdb01fff4d63",
+ "seals": [
+  {
+   "task": "pylint:4e02f0347e85d7077adfb81d2b0d1855e79f37f4",
+   "hotkey": "house-solver",
+   "seal": "f17352e643ade4bddc44ed5f22b175889918f8e1aed08d4ef80bb74f49cd459d",
+   "time": 1798715955,
+   "head": null,
+   "max_pr": null
+  },
+  {
+   "task": "pylint:4e02f0347e85d7077adfb81d2b0d1855e79f37f4",
+   "hotkey": "house-solver",
+   "seal": "168523ae0828e15db36be6bd2192213608ec2f103596764d9e98f366fff24359",
+   "time": 1798715955,
+   "head": null,
+   "max_pr": null
+  },
+  {
+   "task": "pylint:4e02f0347e85d7077adfb81d2b0d1855e79f37f4",
+   "hotkey": "house-solver",
+   "seal": "e0618601455329967819d14354894ca4bacfdd5da9c65fdac6e3742784e505db",
+   "time": 1798715955,
+   "head": null,
+   "max_pr": null
+  }
+ ]
+}

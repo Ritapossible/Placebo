@@ -68,7 +68,7 @@ History moves on, so claims that are open today may settle later.
   dropped it. [Gate 1](docs/GATE1.md)
 - With this harder task the same agent found the mistake in 6 of 20 merged changes. [Gate 1b](docs/GATE1B.md)
 - That agent was told each change had a mistake. In real use most do not, so finds will be rarer.
-- On 2026-12-30 we sealed our first 17 real claims, on changes merged that day. The hashes are in [`live/`](live/README.md). None has
+- On 2026-12-30 and 31 we sealed our first 20 real claims, on freshly merged changes. The hashes are in [`live/`](live/README.md). None has
   settled yet, and many may turn out wrong.
 - On a local Bittensor chain, the honest miner is paid and the cheating miners get nothing. That test replays history.
 
