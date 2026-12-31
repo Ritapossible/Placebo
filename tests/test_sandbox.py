@@ -72,10 +72,10 @@ def test_versions_carry_no_git_data(history):
 
 
 def test_refuses_to_run_without_isolation(run, monkeypatch):
-    sandbox._require_isolation.cache_clear()
+    sandbox.require_isolation.cache_clear()
     monkeypatch.setattr(sandbox, "ISOLATE", ["false"])
     try:
         with pytest.raises(sandbox.NoIsolation):
             run("hello")
     finally:
-        sandbox._require_isolation.cache_clear()
+        sandbox.require_isolation.cache_clear()

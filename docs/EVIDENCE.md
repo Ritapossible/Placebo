@@ -25,6 +25,7 @@ Every number used in public has a row here.
 | E19 | 64 new hotkeys cost 0.05 TAO on the first day at the default setting, and about 1,250 TAO with a one-day half-life | [SIMULATION.md](SIMULATION.md) | Calculated from the chain's rule, starting at the lowest price |
 | E20 | The rebuilt sandbox gives the same verdict and fix as the old one on all 43 frozen claims | `placebo check examples/gate1b` as root and as an ordinary user, 2026-12-31 | Four tools, one machine. It shows the sandbox does not change results, not that it cannot be broken |
 | E21 | 3 more claims on 1 fresh change sealed on 2026-12-31, out of 10 changes read | [`live/2026-12-31.json`](../live/2026-12-31.json) | None settled yet. Same solver and limits as E16 |
+| E22 | The server installer and both services work, and the validator needs only its hotkey file | `deploy/setup.sh` on a clean Ubuntu 24.04 with systemd, against a local chain, 2026-12-31 | A container, not a rented server. No testnet, reboot, firewall or AppArmor |
 
 ## First trial (E1, E2)
 

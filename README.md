@@ -43,7 +43,7 @@ A miner cannot submit "anything but today's output", because there is nowhere to
 ## Try it
 
 Needs Linux, git, [uv](https://docs.astral.sh/uv/) and bubblewrap (`sudo apt install bubblewrap`). Work as an ordinary user, not root. If bubblewrap
-is refused on Ubuntu 24.04, the system blocks unprivileged user namespaces and must be told to allow them.
+is refused on Ubuntu 24.04, install the profile in `deploy/bwrap.apparmor`, as `deploy/setup.sh` does.
 
 ```sh
 uv venv && uv pip install -e '.[dev]'
@@ -82,6 +82,7 @@ Every number has a source in [docs/EVIDENCE.md](docs/EVIDENCE.md).
 | [PROJECT_MEMORY.md](PROJECT_MEMORY.md) | Current status, decisions, open questions. Read first when resuming |
 | [docs/MECHANISM.md](docs/MECHANISM.md) | Task rules, settlement, rewards |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, what is built, code layout |
+| [docs/SERVER.md](docs/SERVER.md) | Set up a server, then a validator, step by step |
 | [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) | Each attack, its defence, and what stays unsolved |
 | [docs/SIMULATION.md](docs/SIMULATION.md) | Does the reward rule pay finders and starve cheats? |
 | [docs/GATE1.md](docs/GATE1.md), [docs/GATE1B.md](docs/GATE1B.md) | The two go/no-go tests, with rules fixed before they ran |

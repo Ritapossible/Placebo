@@ -37,7 +37,7 @@ After submission, keep the validator and miners running at least until winners a
 - [ ] Get 2 testnet TAO. Read from the testnet on 2026-12-31: a subnet costs 1 TAO, and later miner registrations cost far less. We know of no
   public faucet
 - [ ] Register the testnet subnet as soon as we have TAO. 829 of 1024 places were taken on 2026-12-31
-- [ ] Find a small always-on server for the validator
+- [ ] Find a small always-on server for the validator. Its setup is ready: `docs/SERVER.md`
 
 ## Cut list, first to go first
 

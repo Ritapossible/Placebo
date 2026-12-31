@@ -9,6 +9,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from .checker import sandbox
 from .checker.claim import BadClaim, check as check_claim, seal as make_seal
 from .checker.tools import TOOLS
 from .checker.verdict import Checker
@@ -113,7 +114,13 @@ def ready(ws, tools):
     missing = [t for t in tools if not ws.python(t).exists()]
     if missing:
         print(f"run this first: placebo setup {' '.join(missing)}", file=sys.stderr)
-    return not missing
+        return False
+    try:
+        sandbox.require_isolation()
+    except sandbox.NoIsolation as e:
+        print(e, file=sys.stderr)
+        return False
+    return True
 
 
 def look(watcher, store, tools, back=0, jobs=2):
@@ -129,6 +136,7 @@ def look(watcher, store, tools, back=0, jobs=2):
         except RuntimeError as e:  # a network problem; the next look tries again
             failed += 1
             print(f"{t}: {e}", file=sys.stderr, flush=True)
+    watcher.ws.prune()
     return failed
 
 
@@ -160,14 +168,18 @@ def validate(a, ws, store):
     server = Server((a.host, a.port), lambda: Store(ws.root / "store.sqlite"), chain.verifier(net.hotkey), net.registered)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     print(f"validator {net.hotkey} listens on {a.host}:{a.port}", flush=True)
-    if a.announce:
-        net.announce(a.announce, a.port)
-    watcher, paid = Watcher(ws, store), None
+    watcher, paid, announced = Watcher(ws, store), None, not a.announce
     while True:
         try:
             store.seats(net.seats())
         except Exception as e:  # the chain can be down for a while; swaps are still seen at the next look
             print(f"the chain cannot be read, will try again: {e}", file=sys.stderr, flush=True)
+        if not announced:
+            try:
+                net.announce(a.announce, a.port)
+                announced = True
+            except Exception as e:  # the chain limits how often this can be sent
+                print(f"address not announced, will try again: {e}", file=sys.stderr, flush=True)
         look(watcher, store, tools, a.back, a.jobs)
         if paid is None or time.monotonic() - paid >= a.pay_every:
             try:

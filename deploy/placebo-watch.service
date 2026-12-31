@@ -1,0 +1,24 @@
+[Unit]
+Description=Placebo: follow the projects and settle claims, without a subnet
+After=network-online.target
+Wants=network-online.target
+Conflicts=placebo-validator.service
+
+[Service]
+User=placebo
+WorkingDirectory=/var/lib/placebo
+Environment=PLACEBO_HOME=/var/lib/placebo PYTHONPATH=/opt/placebo PATH=/opt/placebo/.venv/bin:/usr/bin:/bin
+ExecStart=/opt/placebo/.venv/bin/python -m placebo.cli watch
+Restart=always
+RestartSec=60
+UMask=0077
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/placebo
+# Too little memory should stop one judging run, not the server
+MemoryMax=80%
+OOMPolicy=continue
+
+[Install]
+WantedBy=multi-user.target

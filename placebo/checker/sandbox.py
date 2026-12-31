@@ -57,13 +57,13 @@ def _command(python, source):
 
 
 @lru_cache
-def _require_isolation():
+def require_isolation():
     probe = [*ISOLATE, *(x for p in ("/usr", "/lib", "/lib64", "/bin") if os.path.exists(p) for x in ("--ro-bind", p, p)), "/usr/bin/true"]
     if not shutil.which("bwrap"):
         raise NoIsolation("needs Linux with bubblewrap: apt install bubblewrap")
     r = subprocess.run(probe, capture_output=True, text=True)
     if r.returncode:
-        raise NoIsolation(f"bubblewrap does not work on this machine: {r.stderr.strip()[:200]}")
+        raise NoIsolation(f"bubblewrap does not work on this machine (see docs/SERVER.md): {r.stderr.strip()[:200]}")
 
 
 def _limits(seconds):
@@ -77,7 +77,7 @@ def _limits(seconds):
 
 def run(claim, python, source, seconds=60):
     """Return {"output": ...} or {"error": name}. An error never equals an expected output."""
-    _require_isolation()
+    require_isolation()
     job = json.dumps({k: claim[k] for k in ("tool", "input", "settings")}).encode()
     with tempfile.TemporaryFile() as out:
         p = subprocess.Popen(_command(python, source), stdin=subprocess.PIPE, stdout=out, stderr=subprocess.DEVNULL,

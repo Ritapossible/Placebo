@@ -41,6 +41,10 @@ class Chain:
         return result
 
     def announce(self, ip, port):
+        """Put our address on the chain, unless it is already there."""
+        me = self.graph(fresh=True).by_hotkey(self.hotkey)
+        if me and me.axon == f"{ip}:{port}":
+            return
         self._do(bt.ServeAxon(netuid=self.netuid, ip=ip, port=port))
 
     def publish(self, log_head):

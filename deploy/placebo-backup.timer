@@ -1,0 +1,9 @@
+[Unit]
+Description=Copy the Placebo claim store every day
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
+import time
 from pathlib import Path
 
 from .tools import TOOLS
@@ -72,4 +73,11 @@ class Workspace:
                 tmp.rename(where)
             except OSError:  # another worker unpacked it first
                 shutil.rmtree(tmp)
+        os.utime(where)  # last used now, see prune()
         return where / TOOLS[tool].source
+
+    def prune(self, days=2):
+        """Delete unpacked versions nobody used lately. They are unpacked again when needed."""
+        for where in (self.root / "trees").glob("*"):
+            if where.stat().st_mtime < time.time() - days * 86400:
+                shutil.rmtree(where, ignore_errors=True)

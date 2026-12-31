@@ -1,0 +1,9 @@
+[Unit]
+Description=Copy the Placebo claim store; the last seven days are kept
+
+[Service]
+Type=oneshot
+User=placebo
+UMask=0077
+ExecCondition=/usr/bin/test -f /var/lib/placebo/store.sqlite
+ExecStart=/bin/sh -c 'mkdir -p /var/lib/placebo/backup && sqlite3 /var/lib/placebo/store.sqlite ".backup /var/lib/placebo/backup/store-$$(date +%%u).sqlite"'

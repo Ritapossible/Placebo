@@ -1,0 +1,25 @@
+[Unit]
+Description=Placebo validator
+After=network-online.target
+Wants=network-online.target
+Conflicts=placebo-watch.service
+
+[Service]
+User=placebo
+WorkingDirectory=/var/lib/placebo
+Environment=PLACEBO_HOME=/var/lib/placebo PYTHONPATH=/opt/placebo PATH=/opt/placebo/.venv/bin:/usr/bin:/bin
+EnvironmentFile=/etc/placebo.env
+ExecStart=/opt/placebo/.venv/bin/python -m placebo.cli validate --netuid ${NETUID} --announce ${PUBLIC_IP} --wallet placebo --hotkey validator
+Restart=always
+RestartSec=60
+UMask=0077
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/placebo
+# Too little memory should stop one judging run, not the server
+MemoryMax=80%
+OOMPolicy=continue
+
+[Install]
+WantedBy=multi-user.target
