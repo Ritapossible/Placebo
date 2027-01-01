@@ -243,7 +243,7 @@ def status(a, ws, store):
     now = store.now()
     for t in store.rows("SELECT *, (SELECT count(*) FROM seals WHERE task=tasks.id) AS n FROM tasks WHERE reveal_by>? ORDER BY opened, id", now):
         left = t["closes"] - now
-        print(f"{t['tool']:9}{t['change'][:10]}  {f'{left / 3600:.1f}h left to seal' if left > 0 else 'revealing':18} {t['n']} sealed  {t['title'][:70]}")
+        print(f"{t['tool']:13}{t['change'][:10]}  {f'{left / 3600:.1f}h left to seal' if left > 0 else 'revealing':18} {t['n']} sealed  {t['title'][:70]}")
     for r in store.rows("SELECT status, count(*) AS n FROM seals GROUP BY status ORDER BY n DESC"):
         print(f"{r['n']} {r['status']}")
     return 0
