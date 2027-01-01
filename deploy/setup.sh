@@ -36,7 +36,7 @@ install -m 644 $app/deploy/placebo-watch.service $app/deploy/placebo-validator.s
 [ -f /etc/placebo.env ] || install -m 644 $app/deploy/placebo.env /etc/placebo.env
 systemctl daemon-reload
 
-echo "== the four projects (a few minutes the first time)"
+echo "== the projects we follow (a few minutes the first time)"
 placebo setup
 
 echo "== judge one real claim in the sandbox"

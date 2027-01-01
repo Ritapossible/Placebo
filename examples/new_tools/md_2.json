@@ -1,0 +1,7 @@
+{
+ "tool": "markdown",
+ "change": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+ "input": "a**a*",
+ "settings": {},
+ "expected": "<p>a**a*</p>"
+}

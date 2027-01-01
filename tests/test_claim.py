@@ -17,6 +17,8 @@ def claim(tool="sqlglot", settings=None, expected=("X",), **extra):
     claim("sqlfluff", {"dialect": "ansi", "mode": "lint"}, [["LT01", 1]]),
     claim("sqlfluff", {"dialect": "ansi", "param_style": "databricks", "params": {"a.b": "x"}}, "does not parse"),
     claim("pylint", {"enable": ["unreachable"], "plugins": ["pylint.extensions.for_any_all"]}, []),
+    claim("docformatter", {"wrap_summaries": 0, "style": "numpy", "non_cap": ["iPhone"], "black": True}, '"""x."""\n'),
+    claim("markdown", {"extensions": ["tables", "toc"], "output_format": "html"}, "<p>x</p>"),
 ])
 def test_accepted(c):
     assert check(c) is c
@@ -41,6 +43,11 @@ def test_refused(c):
     claim("pylint", {"enable": ["a"], "plugins": ["pylint.extensions.x,evil"]}, []),
     claim("pylint", {"enable": ["a,--init-hook=x"]}, []),
     claim("sqlfluff", {"dialect": "ansi", "library_path": "/tmp"}, "parses"),
+    claim("docformatter", {"config": "/work/x.toml"}, "x"),
+    claim("docformatter", {"non_cap": ["--config=x"]}, "x"),
+    claim("markdown", {"extensions": ["evil"]}, "x"),
+    claim("markdown", {"extensions": ["os.path"]}, "x"),
+    claim("markdown", {"extensions": ["toc"], "extension_configs": {"toc": {"slugify": "os.system"}}}, "x"),
     claim("sqlfluff", {"dialect": "ansi", "templater": "jinja"}, "parses"),
     claim("sqlfluff", {"dialect": "ansi", "params": {"param_style": "x"}}, "parses"),
     dict(claim("sqlfluff", {"dialect": "ansi"}, "parses"), input="-- sqlfluff:templater:jinja\nSELECT 1\n"),

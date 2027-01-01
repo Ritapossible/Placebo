@@ -74,6 +74,7 @@ simulation/              reward simulation
 examples/rewind.py       one real story from merge to settlement
 examples/local_chain.py  the same story on a real local chain, with cheats
 examples/gate1b/         43 claims frozen before their fixes were opened
+examples/new_tools/      6 known fixes in the two newest tools
 deploy/                  installer and services for a server
 gate1/  gate1b/          the two go/no-go tests: scripts and raw results
 tests/                   rules, cheats and sandbox, on a small fake tool

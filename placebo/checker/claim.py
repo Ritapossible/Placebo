@@ -33,8 +33,16 @@ def _length(v):
     return type(v) is int and 1 <= v <= 1000
 
 
+def _width(v):
+    return type(v) is int and 0 <= v <= 1000
+
+
 def _one_of(*options):
     return lambda v: isinstance(v, str) and v in options
+
+
+def _some_of(*options):
+    return lambda v: _words(v) and all(w in options for w in v)
 
 
 def _params(v):
@@ -53,6 +61,14 @@ SETTINGS = {
               "magic_trailing_comma": _flag, "target_versions": _words, "enabled_features": _words},
     "sqlfluff": {"dialect": _word, "mode": _one_of("parse", "lint", "fix"), "rules": _words, "param_style": _word, "params": _params},
     "pylint": {"enable": _words, "plugins": _plugins},
+    "docformatter": {"wrap_summaries": _width, "wrap_descriptions": _width, "tab_width": _length, "non_cap": _words,
+                     "style": _one_of("sphinx", "epytext", "numpy", "google"),
+                     **dict.fromkeys(("black", "blank", "force_wrap", "non_strict", "pre_summary_newline", "pre_summary_space", "make_summary_multi_line",
+                                      "close_quotes_on_newline", "preserve_description_line_breaks", "preserve_module_docstrings"), _flag)},
+    "markdown": {"extensions": _some_of(  # only Markdown's own, because an extension is a module to load
+                     "abbr", "admonition", "attr_list", "codehilite", "def_list", "fenced_code", "footnotes", "legacy_attrs", "legacy_em",
+                     "md_in_html", "meta", "nl2br", "sane_lists", "smarty", "tables", "toc", "wikilinks"),
+                 "output_format": _one_of("html", "xhtml"), "tab_length": _length},
 }
 REQUIRED = {"sqlfluff": {"dialect"}, "pylint": {"enable"}}
 

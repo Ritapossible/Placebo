@@ -1,0 +1,7 @@
+{
+ "tool": "markdown",
+ "change": "6f69248cc23651727b168b62bf0f12fd0bf2b8a0",
+ "input": "__x **a *b _c_*** y *z* w__",
+ "settings": {},
+ "expected": "<p><strong>x <strong>a <em>b <em>c</em></em></strong> y <em>z</em> w</strong></p>"
+}

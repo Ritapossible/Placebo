@@ -60,13 +60,35 @@ def pylint(text, s):
     return sorted([m["symbol"], m["line"]] for m in found)
 
 
+def docformatter(text, s):
+    import io
+    from docformatter import Configurater, Formatter
+    args = ["docformatter", "-"]
+    for k, v in s.items():
+        name = "--" + k.replace("_", "-")
+        args += [name] if v is True else [] if v is False else [name, *v] if isinstance(v, list) else [name, str(v)]
+    config, out = Configurater(args), io.StringIO(newline="")
+    config.do_parse_arguments()
+    Formatter(config.args, sys.stderr, io.StringIO(text, newline=""), out).do_format_standard_in(config.parser)
+    return out.getvalue()
+
+
+def markdown(text, s):
+    import markdown
+    options = {k: s[k] for k in ("output_format", "tab_length") if k in s}
+    return markdown.markdown(text, extensions=["markdown.extensions." + e for e in s.get("extensions", [])], **options)
+
+
+RUN = {"sqlglot": sqlglot, "black": black, "sqlfluff": sqlfluff, "pylint": pylint, "docformatter": docformatter, "markdown": markdown}
+
+
 if __name__ == "__main__":
     result = os.fdopen(os.dup(1), "w", encoding="utf-8")
     os.dup2(2, 1)
     job = json.loads(sys.stdin.buffer.read())
     resource.setrlimit(resource.RLIMIT_NPROC, (1, 1))  # the memory limit is per process, so there may be only this one
     try:
-        answer = {"output": {"sqlglot": sqlglot, "black": black, "sqlfluff": sqlfluff, "pylint": pylint}[job["tool"]](job["input"], job["settings"])}
+        answer = {"output": RUN[job["tool"]](job["input"], job["settings"])}
     except Exception as e:
         answer = {"error": type(e).__name__}
     result.write(json.dumps(answer))

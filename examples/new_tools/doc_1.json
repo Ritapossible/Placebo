@@ -1,0 +1,7 @@
+{
+ "tool": "docformatter",
+ "change": "6c772391a44104d9124b1257de65affbab59363a",
+ "input": "def foo():\n    \"\"\"#1: See \"bar\"\n    \"\"\"\n",
+ "settings": {},
+ "expected": "def foo():\n    \"\"\"#1: See \"bar\".\"\"\"\n"
+}

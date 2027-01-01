@@ -59,7 +59,8 @@ To follow the real projects, `placebo watch` opens a task for every new merge. `
 and `placebo reveal` handle claims, and `placebo audit` checks that the stored history was not changed. These are for local
 trials: miners' signatures are not checked yet.
 
-`placebo setup` with no name prepares all four tools. Then `placebo check examples/gate1b` replays all 43 claims.
+`placebo setup` with no name prepares all six tools. Then `placebo check examples/gate1b` replays all 43 claims, and
+`placebo check examples/new_tools` replays 6 known fixes in the two newest tools.
 History moves on, so claims that are open today may settle later.
 
 ## What we know so far

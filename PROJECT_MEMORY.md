@@ -42,6 +42,7 @@ This repository is public: no secrets, personal details or private messages here
 | D22 | 2026-12-30 | A miner's record follows a hotkey swap | A swap costs 0.001 TAO and would wipe a bad record |
 | D23 | 2026-12-30 | Miners send to validators; validators announce their address on the chain | Miners need no open port |
 | D24 | 2026-12-31 | Bubblewrap instead of a Docker container for each run | Same separation for files, network and processes, needs no root service, and starts fast. Both share the kernel |
+| D25 | 2027-01-01 | Added docformatter and Python-Markdown. Left out cfn-lint, isort and SymPy | cfn-lint downloads its AWS rules when it runs, so the same version can answer differently on another day, and without network it silently skips checks. isort had just moved its code to another folder. SymPy inputs are code |
 
 Changing a decision: add a new row that names the one it replaces. Do not edit old rows.
 
@@ -79,3 +80,4 @@ Changing a decision: add a new row that names the one it replaces. Do not edit o
 - **2026-12-30:** Validator and miner run on a local chain. Gate 2 passed, except hidden weights.
 - **2026-12-31:** Live claims revealed on time. Sandbox rebuilt: a tool sees only itself. Dependencies pinned by hash.
 - **2026-12-31:** Server installer and guide written and tried on a clean Ubuntu (`docs/SERVER.md`). Tool versions not used for two days are now deleted.
+- **2027-01-01:** Two more tools. 5 more claims sealed.

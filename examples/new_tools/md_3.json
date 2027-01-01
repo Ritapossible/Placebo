@@ -1,0 +1,7 @@
+{
+ "tool": "markdown",
+ "change": "59f6dbc53bf4688c66ca832abb66c6a424f0626f",
+ "input": "``a```b```c",
+ "settings": {},
+ "expected": "<p>``a<code>b</code>c</p>"
+}

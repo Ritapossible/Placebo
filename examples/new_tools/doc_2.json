@@ -1,0 +1,7 @@
+{
+ "tool": "docformatter",
+ "change": "deacd53d209080afa32c7f19a89673f59dd4ee89",
+ "input": "class A:\n    x = 1\n    \"\"\"Value.\"\"\"\n\n\nasync def f():\n    pass\n",
+ "settings": {},
+ "expected": "class A:\n    x = 1\n    \"\"\"Value.\"\"\"\n\n\nasync def f():\n    pass\n"
+}

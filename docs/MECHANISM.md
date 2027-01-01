@@ -29,7 +29,8 @@ set by simulation before Gate 2.
 | `expected` | The exact output it should give |
 
 Claims are data, not code. That is why this only covers tools that turn text into text: formatters, linters, parsers and
-translators. Today: Black, SQLFluff, SQLGlot and Pylint.
+translators. Today: Black, SQLFluff, SQLGlot, Pylint, docformatter and Python-Markdown. A tool
+qualifies only if its answer depends on nothing but its code and the input.
 
 ## Settlement rules
 

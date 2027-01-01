@@ -27,6 +27,7 @@ Every number used in public has a row here.
 | E21 | 3 more claims on 1 fresh change sealed on 2026-12-31, out of 10 changes read | [`live/2026-12-31.json`](../live/2026-12-31.json) | None settled yet. Same solver and limits as E16 |
 | E22 | The server installer and both services work, and the validator needs only its hotkey file | `deploy/setup.sh` on a clean Ubuntu 24.04 with systemd, against a local chain, 2026-12-31 | A container, not a rented server. No testnet, reboot, firewall or AppArmor |
 | E23 | 5 more claims on 2 fresh changes sealed on 2027-01-01, out of 9 changes read | [`live/2027-01-01.json`](../live/2027-01-01.json) | None settled yet. Same solver and limits as E16. Two of the 9 changes cannot be tested by our adapters |
+| E24 | In the two newest tools, 5 of 6 known mistakes settle on the fix the maintainers made; the sixth is refused because the fix was in files the change did not touch | `placebo check examples/new_tools`, 2027-01-01 | We took the inputs and answers from the maintainers' own fix tests. It shows the checker works for these tools, not that anyone found the mistakes |
 
 ## First trial (E1, E2)
 

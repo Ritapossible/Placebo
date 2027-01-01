@@ -14,7 +14,7 @@ All dates below are UTC+8.
 | Jan 3–4 | Scorer and simulation | Done Dec 30 (`docs/SIMULATION.md`). Reward numbers chosen; many-hotkey and guessing miners do not come out ahead |
 | Jan 5–6 | Validator and miner on a local chain | Done Dec 30: the honest miner earns, six cheating miners get nothing (`examples/local_chain.py`) |
 | Jan 7–8 | Testnet, and the container sandbox | Subnet ID live, first weights set. Sandbox done Dec 31: tools cannot read the validator's files |
-| Jan 9–12 | More projects, one outside miner | At least two more tools; one miner that is not ours |
+| Jan 9–12 | More projects, one outside miner | Two more tools done Jan 1: docformatter and Python-Markdown. Still open: one miner that is not ours |
 | Jan 13–14 | Attack it ourselves | Every row in the threat model has a test or an honest "not solved" |
 | by Jan 15 | Checkpoint 3 post on X | Link sent through the organisers' form before 23:59 |
 | Jan 15–16 | Judge page, video, pitch | A fresh reader can reproduce the main claim in five minutes |
@@ -43,7 +43,7 @@ After submission, keep the validator and miners running at least until winners a
 
 1. Dashboard (keep a static results page)
 2. Second validator run by us
-3. More than four tools
+3. More than six tools
 4. An outside miner
 
 **Never cut:** sealed claims, the sandbox, placebos, cheating miners in the demo, a live testnet subnet.
