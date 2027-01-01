@@ -88,6 +88,7 @@ Every number has a source in [docs/EVIDENCE.md](docs/EVIDENCE.md).
 | [docs/SIMULATION.md](docs/SIMULATION.md) | Does the reward rule pay finders and starve cheats? |
 | [docs/GATE1.md](docs/GATE1.md), [docs/GATE1B.md](docs/GATE1B.md) | The two go/no-go tests, with rules fixed before they ran |
 | [docs/EVIDENCE.md](docs/EVIDENCE.md) | Every number we quote and where it came from |
+| [docs/PITCH.md](docs/PITCH.md) | Who would pay, how it grows, how we launch (draft) |
 | [docs/SUBMISSION.md](docs/SUBMISSION.md) | Hackathon requirements and checklist |
 
 ## Licence

@@ -81,3 +81,4 @@ Changing a decision: add a new row that names the one it replaces. Do not edit o
 - **2026-12-31:** Live claims revealed on time. Sandbox rebuilt: a tool sees only itself. Dependencies pinned by hash.
 - **2026-12-31:** Server installer and guide written and tried on a clean Ubuntu (`docs/SERVER.md`). Tool versions not used for two days are now deleted.
 - **2027-01-01:** Two more tools. 5 more claims sealed.
+- **2027-01-01:** Pitch drafted. No possible customer has been asked yet (Q7).
