@@ -26,6 +26,7 @@ Every number used in public has a row here.
 | E20 | The rebuilt sandbox gives the same verdict and fix as the old one on all 43 frozen claims | `placebo check examples/gate1b` as root and as an ordinary user, 2026-12-31 | Four tools, one machine. It shows the sandbox does not change results, not that it cannot be broken |
 | E21 | 3 more claims on 1 fresh change sealed on 2026-12-31, out of 10 changes read | [`live/2026-12-31.json`](../live/2026-12-31.json) | None settled yet. Same solver and limits as E16 |
 | E22 | The server installer and both services work, and the validator needs only its hotkey file | `deploy/setup.sh` on a clean Ubuntu 24.04 with systemd, against a local chain, 2026-12-31 | A container, not a rented server. No testnet, reboot, firewall or AppArmor |
+| E23 | 5 more claims on 2 fresh changes sealed on 2027-01-01, out of 9 changes read | [`live/2027-01-01.json`](../live/2027-01-01.json) | None settled yet. Same solver and limits as E16. Two of the 9 changes cannot be tested by our adapters |
 
 ## First trial (E1, E2)
 

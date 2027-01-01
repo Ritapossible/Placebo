@@ -1,0 +1,46 @@
+{
+ "note": "Seals only. See live/README.md.",
+ "log_head": "d6a4f7dfc269fc7d8448d9f751d3c0a94b5f630606a077731d2095af15d6a134",
+ "seals": [
+  {
+   "task": "sqlfluff:cf2dcb449f3af1f204b6e82bfbd32ec6704b235d",
+   "hotkey": "house-solver",
+   "seal": "51d31ae76c589e327b8d7b6eab2a6a20542fab50594d95b388af87a4ad90c7b4",
+   "time": 1798814301,
+   "head": null,
+   "max_pr": null
+  },
+  {
+   "task": "sqlfluff:cf2dcb449f3af1f204b6e82bfbd32ec6704b235d",
+   "hotkey": "house-solver",
+   "seal": "589a8a67481da3c838365151c3d77331c32bbdf729f49875a6984062e48077d6",
+   "time": 1798814301,
+   "head": null,
+   "max_pr": null
+  },
+  {
+   "task": "sqlfluff:321938f42316cb66292c1e22452bc1f88a4bf75e",
+   "hotkey": "house-solver",
+   "seal": "346fd1d695af3a060aff0d2f9b61b87fa28877a26c3afdcaa267a9d0818cc2a1",
+   "time": 1798814301,
+   "head": null,
+   "max_pr": null
+  },
+  {
+   "task": "sqlfluff:321938f42316cb66292c1e22452bc1f88a4bf75e",
+   "hotkey": "house-solver",
+   "seal": "96ea1a78349094a316f4934d423e667b541842718916c2bd2a8e3e35fa90272d",
+   "time": 1798814301,
+   "head": null,
+   "max_pr": null
+  },
+  {
+   "task": "sqlfluff:321938f42316cb66292c1e22452bc1f88a4bf75e",
+   "hotkey": "house-solver",
+   "seal": "896f7f8aae910bae62f5b68530183caeb91ec4a567946b9cca415c9a7adf29df",
+   "time": 1798814301,
+   "head": null,
+   "max_pr": null
+  }
+ ]
+}
