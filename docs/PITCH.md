@@ -92,7 +92,7 @@ maintainers' fix. We publish those after the fix has landed. We do not open issu
 
 - The checker, watcher, scorer, validator and miner client work on a local Bittensor chain. Six cheating miners earned nothing there (E18).
 - Six tools are covered.
-- 25 claims on fresh changes are sealed in public. **None has settled yet**, and many may be wrong (E16, E21, E23).
+- 35 claims on fresh changes are sealed in public. **None has settled yet**, and many may be wrong (E16, E21, E23, E33).
 - We dropped our first design after our own test showed it was too easy (E7).
 
 ## What could sink it

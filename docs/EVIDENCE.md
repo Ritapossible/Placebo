@@ -36,6 +36,7 @@ Every number used in public has a row here.
 | E30 | Judging two claims took 6.1 and 8.9 seconds | `m12_1` (Black) and `m17_3` (Pylint) in `examples/gate1b`, 2027-01-01 | Tools already installed. Other claims can take longer, and open claims are judged again when the project moves |
 | E31 | About 3 settled mistakes a week from four tools | [Gate 1b](GATE1B.md), warning 1 | An estimate. 52 weeks of it is about 150 a year. None has settled live yet |
 | E32 | Burned miner pay does not lower a subnet's share, and the default price gate is centred on the 32nd subnet | Chain source at `f28fe2c` (`subnet_emissions.rs`, `lib.rs`), read 2027-01-01 | Default values. We have not checked what mainnet has set, and the rules have changed before |
+| E33 | 10 more claims on 6 fresh changes sealed on 2027-01-02, out of 27 changes read | [`live/2027-01-02.json`](../live/2027-01-02.json) | None settled yet. Same solver and limits as E16. 36 changes were open; we did not study the other 9 |
 
 ## First trial (E1, E2)
 
